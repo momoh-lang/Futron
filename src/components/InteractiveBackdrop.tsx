@@ -14,13 +14,13 @@ export default function InteractiveBackdrop(){
   const move=(e:PointerEvent)=>{const r=canvas.getBoundingClientRect();targetX=(e.clientX-r.left)/r.width-.5;targetY=(e.clientY-r.top)/r.height-.5;};
   const draw=(now:number)=>{
    if(!active||!visible)return;
-   if(now-last>40){
-    const t=now*.00015;mx+=(targetX-mx)*.035;my+=(targetY-my)*.035;
+   if(now-last>32){
+    const t=now*.00035;mx+=(targetX-mx)*.06;my+=(targetY-my)*.06;
     ctx.clearRect(0,0,width,height);
     const cx=width*.5+mx*24,cy=height*.5+my*18;
     // Perspective rings form a quiet spatial portal behind the product map.
     for(let i=0;i<3;i++){
-     ctx.save();ctx.translate(cx,cy);ctx.rotate((i-1)*.34+t*(i%2?-.08:.07));ctx.scale(1,.48);
+     ctx.save();ctx.translate(cx,cy);ctx.rotate((i-1)*.34+t*(i%2?-.19:.16));ctx.scale(1,.48);
      ctx.beginPath();ctx.ellipse(0,0,width*(.25+i*.095),height*(.19+i*.055),0,0,Math.PI*2);
      ctx.strokeStyle=i===1?"rgba(130,143,255,.15)":"rgba(89,197,235,.09)";ctx.lineWidth=1;ctx.stroke();ctx.restore();
     }
@@ -32,10 +32,10 @@ export default function InteractiveBackdrop(){
     });
     for(let i=0;i<projected.length;i++)for(let j=i+1;j<projected.length;j++){
      const a=projected[i],b=projected[j],dx=a.x-b.x,dy=a.y-b.y,d=Math.hypot(dx,dy);
-     if(d<105){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle="rgba(123,151,255,"+(1-d/105)*.14+")";ctx.lineWidth=.7;ctx.stroke();}
+     if(d<135){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle="rgba(123,151,255,"+(1-d/135)*.28+")";ctx.lineWidth=.7;ctx.stroke();}
     }
-    for(const p of projected){ctx.beginPath();ctx.arc(p.x,p.y,p.size*p.z,0,Math.PI*2);ctx.fillStyle="rgba(164,190,255,"+(.18+p.z*.38)+")";ctx.fill();}
-    const glow=ctx.createRadialGradient(cx,cy,0,cx,cy,Math.min(width,height)*.42);glow.addColorStop(0,"rgba(94,105,255,.12)");glow.addColorStop(1,"rgba(94,105,255,0)");ctx.fillStyle=glow;ctx.fillRect(0,0,width,height);
+    for(const p of projected){ctx.beginPath();ctx.arc(p.x,p.y,p.size*p.z,0,Math.PI*2);ctx.fillStyle="rgba(164,190,255,"+(.32+p.z*.58)+")";ctx.fill();}
+    const glow=ctx.createRadialGradient(cx,cy,0,cx,cy,Math.min(width,height)*.42);glow.addColorStop(0,"rgba(94,105,255,.20)");glow.addColorStop(1,"rgba(94,105,255,0)");ctx.fillStyle=glow;ctx.fillRect(0,0,width,height);
     last=now;
    }
    if(!reduced)raf=requestAnimationFrame(draw);
