@@ -2,8 +2,8 @@ import { useState } from "react";
 import {
   ArrowUpRight, ArrowLeft, Sparkles, Command, Menu, X, Sun, Moon,
   MessageSquare, Bot, Code2, Image, GraduationCap, Store, Workflow,
-  ShieldCheck, Globe2, Zap, Play, ChevronDown, Check, Layers3,
-  Mic2, FileText, Search, WandSparkles, PanelTop, Boxes
+  ShieldCheck, Globe2, Play, Check, Layers3,
+  Mic2, FileText, Search, WandSparkles, Boxes
 } from "lucide-react";
 
 type Language = "ar" | "en";
