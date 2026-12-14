@@ -47,3 +47,21 @@ footer{max-width:1320px}
 .hero-art .float-card{transform:translateZ(35px)}
 @media(max-width:680px){.spatial-scene{inset:0;width:100%;height:100%}.hero-art{min-height:350px}}
 @media(prefers-reduced-motion:reduce){.spatial-scene{filter:none}}
+
+/* Mobile performance pass: preserve the visual identity without taxing mid-range phones */
+@media(max-width:680px){
+ .app:before,.app:after{animation:none!important;filter:none!important}
+ .ambient{filter:blur(55px);opacity:.14;animation:none!important}
+ .hero-art:before{filter:blur(16px);animation:none!important;opacity:.65}
+ .float-card{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:0 8px 24px #0005,inset 0 1px 0 #ffffff18;animation:none!important}
+ .topbar{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:color-mix(in srgb,var(--bg) 92%,transparent)}
+ .module-card,.workspace-window,.price-card{box-shadow:0 8px 24px #0002,inset 0 1px 0 #ffffff0b}
+ .module-card:hover{transform:none}
+ .button-primary{box-shadow:0 5px 18px #6e65ff30}
+ .spatial-scene{filter:none!important}
+}
+@media(max-width:390px){
+ .hero-art{transform:scale(.76);margin:-18px -38px -8px}
+ .float-card{padding:8px 9px}
+ .float-card small{font-size:9px}
+}
