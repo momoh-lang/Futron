@@ -188,3 +188,51 @@ footer{max-width:1320px}
  .module-card,.ecosystem-lines i{animation:none!important}
  .module-card:after,.ecosystem-node:after{display:none}
 }
+
+
+/* Product-led workflow showcase: real interface patterns, restrained motion, mobile-first */
+.workflow-showcase{padding-top:78px;padding-bottom:78px}
+.workflow-layout{display:grid;grid-template-columns:minmax(220px,.72fr) minmax(0,1.5fr);gap:18px;align-items:stretch}
+.workflow-tabs{display:grid;gap:9px;align-content:start}
+.workflow-tab{min-height:66px;width:100%;display:flex;align-items:center;gap:13px;padding:14px 16px;text-align:start;border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--muted);cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .2s}
+.workflow-tab:hover{border-color:#9c8aff70;color:var(--text);transform:translateX(-2px)}
+.ltr .workflow-tab:hover{transform:translateX(2px)}
+.workflow-tab.active{background:linear-gradient(110deg,#8b75ff20,#4ebfe912);border-color:#a18cff8a;color:var(--text);box-shadow:inset 3px 0 #9c87ff,0 10px 28px #0002}
+.rtl .workflow-tab.active{box-shadow:inset -3px 0 #9c87ff,0 10px 28px #0002}
+.workflow-tab-index{font:600 10px "Space Grotesk",sans-serif;color:#a995ff;letter-spacing:1px}
+.workflow-tab>span:nth-child(2){font-size:12px;font-weight:600;flex:1}
+.workflow-tab>svg{opacity:.65}
+.workflow-preview{min-height:350px;border:1px solid #9caeff2b;border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 85% 10%,#7563ff20,transparent 42%),linear-gradient(145deg,#151e38,#0a1123);box-shadow:0 25px 65px #0003,inset 0 1px 0 #ffffff12;color:#f4f5ff;display:flex;flex-direction:column}
+.workflow-preview-bar,.workflow-preview-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 17px;border-bottom:1px solid #ffffff12;color:#8996b6;font:9px "Space Grotesk",sans-serif;letter-spacing:.7px}
+.workflow-preview-bar>span{display:flex;align-items:center;gap:8px}
+.workflow-preview-bar i{width:6px;height:6px;border-radius:50%;background:#5ee2b2;box-shadow:0 0 10px #5ee2b2}
+.workflow-preview-bar small{font-size:8px;color:#9f91df}
+.workflow-preview-body{padding:26px 27px;flex:1}
+.workflow-preview-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#d5caff;background:linear-gradient(145deg,#a18aff35,#53c7e91b);border:1px solid #b2a1ff45;box-shadow:0 8px 24px #7763ff24}
+.workflow-kicker{display:block;margin-top:19px;color:#a997ff;font:600 9px "Space Grotesk","Alexandria",sans-serif;letter-spacing:1.3px}
+.workflow-preview-copy h3{font-size:clamp(17px,2vw,23px);margin:9px 0 8px;line-height:1.6}
+.workflow-preview-copy p{max-width:540px;color:#aab5d0;font-size:11px;line-height:2;margin:0}
+.workflow-preview-body ol{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.workflow-preview-body li{min-height:76px;padding:12px;border:1px solid #9daeff20;border-radius:9px;background:#ffffff07;display:flex;flex-direction:column;align-items:flex-start;gap:9px;color:#dce2f4;font-size:10px;line-height:1.7}
+.workflow-preview-body li>span{font:600 9px "Space Grotesk",sans-serif;color:#a995ff}
+.workflow-preview-body li>svg{color:#70d9bd;margin-top:auto}
+.workflow-preview-foot{border-top:1px solid #ffffff12;border-bottom:0;font-size:8px;color:#7886a8}
+.light .workflow-preview{background:radial-gradient(ellipse at 85% 10%,#8d7aff20,transparent 42%),linear-gradient(145deg,#202b4a,#111a31)}
+@media(max-width:680px){
+ .workflow-showcase{padding-top:55px;padding-bottom:55px}
+ .workflow-layout{grid-template-columns:1fr;gap:12px}
+ .workflow-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .workflow-tab{min-height:55px;padding:10px;gap:8px}
+ .workflow-tab>span:nth-child(2){font-size:10px}
+ .workflow-tab>svg{width:13px}
+ .workflow-preview{min-height:320px}
+ .workflow-preview-body{padding:20px 16px}
+ .workflow-preview-body ol{grid-template-columns:1fr;gap:7px;margin-top:17px}
+ .workflow-preview-body li{min-height:unset;display:grid;grid-template-columns:26px 1fr 16px;align-items:center;padding:10px;gap:8px}
+ .workflow-preview-body li>svg{margin:0}
+ .workflow-preview-foot{font-size:7px}
+}
+@media(prefers-reduced-motion:reduce){
+ .workflow-tab{transition:none}
+ .workflow-tab:hover{transform:none}
+}
