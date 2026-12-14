@@ -1,5 +1,6 @@
 import { useState } from "react";
 import InteractiveBackdrop from "./components/InteractiveBackdrop";
+import LoginPage from "./features/auth/LoginPage";
 import {
   ArrowUpRight, ArrowLeft, Sparkles, Command, Menu, X, Sun, Moon,
   MessageSquare, Bot, Code2, Image, GraduationCap, Store, Workflow,
@@ -114,6 +115,7 @@ export default function App() {
   const [prompt, setPrompt] = useState("");
   const [notice, setNotice] = useState(false);
   const [activeWorkflow, setActiveWorkflow] = useState<WorkflowKey>("ai");
+  const [authOpen, setAuthOpen] = useState(false);
   const t = copy[language];
   const rtl = language === "ar";
 
@@ -134,6 +136,7 @@ export default function App() {
           <a href="#capabilities" onClick={() => setMenuOpen(false)}>{t.nav[1]}</a>
           <a href="#pricing" onClick={() => setMenuOpen(false)}>{t.nav[2]}</a>
           <a href="#about" onClick={() => setMenuOpen(false)}>{t.nav[3]}</a>
+          <button className="nav-auth" type="button" onClick={() => { setMenuOpen(false); setAuthOpen(true); }}>{t.signIn}<ArrowUpRight size={15}/></button>
         </nav>
         <div className="top-actions">
           <button className="icon-btn" aria-label="Toggle theme" onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>{theme === "dark" ? <Sun size={18}/> : <Moon size={18}/>}</button>
@@ -247,6 +250,7 @@ export default function App() {
       </main>
 
       <footer id="about"><a className="brand" href="#home"><span className="brand-mark"><Command size={19}/></span><span className="brand-name">FUTRON<span className="brand-dot">.</span></span></a><span className="footer-motto">{t.footer}</span><span className="footer-note">{t.footerNote}</span><span className="copyright">© 2026 FUTRON</span></footer>
+      {authOpen && <LoginPage language={language} onClose={() => setAuthOpen(false)} />}
     </div>
   );
 }
