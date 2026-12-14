@@ -159,3 +159,32 @@ footer{max-width:1320px}
 }
 .interactive-backdrop{opacity:1}
 @media(prefers-reduced-motion:reduce){.hero-art.ecosystem-visual{animation:none}}
+
+/* Premium motion details for the product sections */
+.module-card{isolation:isolate;overflow:hidden;transform:translateZ(0);transition:transform .45s cubic-bezier(.2,.75,.25,1),border-color .35s,box-shadow .4s}
+.module-card:after{content:"";position:absolute;inset:-45% auto -45% -75%;width:42%;transform:rotate(24deg);background:linear-gradient(90deg,transparent,#b7caff12,transparent);pointer-events:none;transition:left .75s cubic-bezier(.2,.7,.2,1)}
+.module-card:hover:after{left:145%}
+.module-card .module-icon{transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.module-card:hover .module-icon{transform:translateY(-4px) rotate(-5deg);box-shadow:0 8px 24px #8275ff28}
+.module-number{font-variant-numeric:tabular-nums;letter-spacing:2px}
+.module-card h3,.module-card p,.module-card .text-link,.module-card .module-top{position:relative;z-index:1}
+.module-card .card-orb{transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .5s;opacity:.5}
+.module-card:hover .card-orb{transform:translate(-15px,-12px) scale(1.25);opacity:.9}
+.ecosystem-lines i{background-size:220% 100%;animation:line-flow 7s linear infinite}
+.ecosystem-lines i:nth-child(even){animation-direction:reverse;animation-duration:9s}
+.ecosystem-node{overflow:hidden}
+.ecosystem-node:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 20%,#c6d3ff12 48%,transparent 72%);transform:translateX(-130%);transition:transform .8s ease;pointer-events:none}
+.ecosystem-node:hover:after{transform:translateX(130%)}
+@keyframes line-flow{from{background-position:100% 0}to{background-position:-120% 0}}
+@keyframes module-enter{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+.module-card{animation:module-enter .7s both}
+.module-card:nth-child(2){animation-delay:.07s}.module-card:nth-child(3){animation-delay:.14s}.module-card:nth-child(4){animation-delay:.21s}.module-card:nth-child(5){animation-delay:.28s}.module-card:nth-child(6){animation-delay:.35s}
+@media(max-width:680px){
+ .module-card{animation:none}
+ .module-card:after,.ecosystem-node:after{display:none}
+ .module-card:hover .module-icon{transform:none;box-shadow:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .module-card,.ecosystem-lines i{animation:none!important}
+ .module-card:after,.ecosystem-node:after{display:none}
+}
