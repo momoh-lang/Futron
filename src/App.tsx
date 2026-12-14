@@ -20,7 +20,7 @@ const copy = {
     subtitle: "من الذكاء الاصطناعي إلى صناعة التطبيقات والإبداع والتعلّم. مساحة عمل واحدة تجمع أفكارك وأدواتك وتحوّلها إلى إنجاز.",
     explore: "اكتشف المنصة", seeHow: "شاهد كيف تعمل",
     trusted: "مساحة واحدة. احتمالات بلا حدود.",
-    stat1: "مساحة موحدة", stat2: "ذكاء اصطناعي", stat3: "لغات متعددة",
+    stat1: "وحدات مترابطة", stat2: "لغتان للواجهة", stat3: "مساحة عمل واحدة",
     sectionTag: "منظومة FUTRON", sectionTitle: "ليس مجرد أداة أخرى.",
     sectionDesc: "كل ما تحتاجه للتفكير، البناء، التعلّم، وصناعة شيء جديد — مترابط في تجربة واحدة.",
     modules: [
@@ -54,7 +54,7 @@ const copy = {
     subtitle: "From AI to app creation, creativity, and learning. One workspace connecting your ideas and tools to turn them into progress.",
     explore: "Explore platform", seeHow: "See how it works",
     trusted: "One workspace. Limitless possibilities.",
-    stat1: "Unified workspace", stat2: "AI powered", stat3: "Multiple languages",
+    stat1: "Connected modules", stat2: "Interface languages", stat3: "Unified workspace",
     sectionTag: "THE FUTRON ECOSYSTEM", sectionTitle: "More than another tool.",
     sectionDesc: "Everything you need to think, build, learn, and create — connected in one experience.",
     modules: [
@@ -225,7 +225,7 @@ export default function App() {
             <div className="art-caption"><span>CONNECTED BY DESIGN</span><span>01 — 06 MODULES</span></div>
           </div>
           <div className="hero-stats">
-            <div><strong>01</strong><span>{t.stat1}</span></div><div><strong>AI+</strong><span>{t.stat2}</span></div><div><strong>∞</strong><span>{t.stat3}</span></div>
+            <div><strong>06</strong><span>{t.stat1}</span></div><div><strong>02</strong><span>{t.stat2}</span></div><div><strong>01</strong><span>{t.stat3}</span></div>
           </div>
         </section>
 
