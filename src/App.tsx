@@ -1,4 +1,5 @@
 import { useState } from "react";
+import SpatialScene from "./components/SpatialScene";
 import {
   ArrowUpRight, ArrowLeft, Sparkles, Command, Menu, X, Sun, Moon,
   MessageSquare, Bot, Code2, Image, GraduationCap, Store, Workflow,
@@ -138,7 +139,8 @@ export default function App() {
             </div>
             <div className="hero-proof"><div className="proof-line"/><span>{t.trusted}</span></div>
           </div>
-          <div className="hero-art" aria-label="FUTRON interactive 3D orbital artwork" onPointerMove={handleSceneMove} onPointerLeave={resetScene}>
+          <div className="hero-art" aria-label="FUTRON interactive WebGL 3D energy core" onPointerMove={handleSceneMove} onPointerLeave={resetScene}>
+            <SpatialScene />
             <div className="orbit orbit-a"/><div className="orbit orbit-b"/><div className="orbit orbit-c"/>
             <div className="core-glow"/>
             <div className="core"><div className="core-inner"><Command size={76} strokeWidth={1.2}/></div></div>
