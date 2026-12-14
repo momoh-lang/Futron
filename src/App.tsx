@@ -1,4 +1,5 @@
 import { useState } from "react";
+import InteractiveBackdrop from "./components/InteractiveBackdrop";
 import {
   ArrowUpRight, ArrowLeft, Sparkles, Command, Menu, X, Sun, Moon,
   MessageSquare, Bot, Code2, Image, GraduationCap, Store, Workflow,
@@ -126,16 +127,17 @@ export default function App() {
             </div>
             <div className="hero-proof"><div className="proof-line"/><span>{t.trusted}</span></div>
           </div>
-          <div className="hero-art ecosystem-visual" aria-label="FUTRON connected tools">
+          <div className="hero-art ecosystem-visual" aria-label="FUTRON interactive spatial ecosystem">
+            <InteractiveBackdrop />
             <div className="visual-heading"><span className="visual-live"/><span>THE FUTRON ECOSYSTEM</span><small>ONE SPACE · MANY POSSIBILITIES</small></div>
             <div className="ecosystem-map">
               <div className="ecosystem-lines" aria-hidden="true"><i/><i/><i/><i/><i/><i/></div>
-              <a className="ecosystem-node node-ai" href="#platform"><span><Sparkles size={22}/></span><b>FUTRON AI</b><small>Think & explore</small></a>
-              <a className="ecosystem-node node-build" href="#platform"><span><Code2 size={22}/></span><b>BUILD</b><small>Apps & websites</small></a>
-              <a className="ecosystem-node node-create" href="#platform"><span><WandSparkles size={22}/></span><b>CREATE</b><small>Creative studio</small></a>
-              <a className="ecosystem-node node-learn" href="#platform"><span><GraduationCap size={22}/></span><b>LEARN</b><small>Future skills</small></a>
-              <a className="ecosystem-node node-market" href="#platform"><span><Store size={22}/></span><b>MARKET</b><small>Tools & ideas</small></a>
-              <a className="ecosystem-node node-flow" href="#platform"><span><Workflow size={22}/></span><b>AUTOMATE</b><small>Connected work</small></a>
+              <a className="ecosystem-node node-ai" href="#module-1"><span><Sparkles size={22}/></span><b>FUTRON AI</b><small>Think & explore</small></a>
+              <a className="ecosystem-node node-build" href="#module-2"><span><Code2 size={22}/></span><b>BUILD</b><small>Apps & websites</small></a>
+              <a className="ecosystem-node node-create" href="#module-3"><span><WandSparkles size={22}/></span><b>CREATE</b><small>Creative studio</small></a>
+              <a className="ecosystem-node node-learn" href="#module-4"><span><GraduationCap size={22}/></span><b>LEARN</b><small>Future skills</small></a>
+              <a className="ecosystem-node node-market" href="#module-5"><span><Store size={22}/></span><b>MARKET</b><small>Tools & ideas</small></a>
+              <a className="ecosystem-node node-flow" href="#module-6"><span><Workflow size={22}/></span><b>AUTOMATE</b><small>Connected work</small></a>
               <div className="ecosystem-core"><span className="core-mark"><Command size={34}/></span><b>FUTRON</b><small>ALL IN ONE</small></div>
             </div>
             <div className="art-caption"><span>CONNECTED BY DESIGN</span><span>01 — 06 MODULES</span></div>
@@ -150,7 +152,7 @@ export default function App() {
           <div className="module-grid">
             {t.modules.map((item, index) => {
               const Icon = iconMap[index];
-              return <article className={`module-card module-${index + 1}`} key={item[3]}>
+              return <article id={`module-${index + 1}`} className={`module-card module-${index + 1}`} key={item[3]}>
                 <div className="module-top"><span className="module-icon"><Icon size={21}/></span><span className="module-number">0{index + 1}</span></div>
                 <h3>{item[0]}</h3><p>{item[1]}</p>
                 <a href="#workspace" className="text-link">{item[2]} <ArrowLeft size={15}/></a>
