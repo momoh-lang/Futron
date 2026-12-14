@@ -269,7 +269,7 @@ export default function App() {
               return <article id={`module-${index + 1}`} className={`module-card module-${index + 1}`} key={item[3]} role="button" tabIndex={0} aria-haspopup="dialog" onClick={() => setActiveModule(index)} onKeyDown={event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setActiveModule(index); } }}>
                 <div className="module-top"><span className="module-icon"><Icon size={21}/></span><span className="module-number">0{index + 1}</span></div>
                 <h3>{item[0]}</h3><p>{item[1]}</p>
-                <button type="button" className="text-link" onClick={() => setActiveModule(index)}>{item[2]} <ArrowLeft size={15}/></button>
+                <span className="text-link">{item[2]} <ArrowLeft size={15}/></span>
                 <div className="card-orb"/>
               </article>;
             })}
