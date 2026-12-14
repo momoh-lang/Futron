@@ -36,6 +36,7 @@ const copy = {
     workspaceItems: ["مساعدك الذكي", "مشاريعك وملفاتك", "أدواتك في مكان واحد"],
     previewLabel: "معاينة الواجهة", previewTitle: "ماذا تريد أن تنجز اليوم؟",
     prompt: "اكتب فكرة أو مهمة تريد العمل عليها...", promptHint: "هذه معاينة للواجهة وليست اتصالاً فعلياً بنموذج ذكاء اصطناعي.",
+    previewOnlyNotice: "تم التقاط فكرتك في هذه المعاينة فقط؛ لم يتم إرسالها إلى نموذج AI أو حفظها.",
     capabilities: "إمكانيات المنصة", capabilityTitle: "مصممة لتكبر مع طموحك.",
     capabilityDesc: "ابدأ بالأساسيات، ثم وسّع مساحة عملك مع تطور احتياجاتك.",
     ctaTitle: "المستقبل لا ينتظر.", ctaDesc: "ابدأ رحلتك مع FUTRON — مساحة واحدة لأفكار أكبر.",
@@ -68,6 +69,7 @@ const copy = {
     workspaceItems: ["Your AI assistant", "Projects & files", "All tools in one place"],
     previewLabel: "INTERFACE PREVIEW", previewTitle: "What would you like to create today?",
     prompt: "Describe an idea or task to work on...", promptHint: "This is an interface preview, not a live AI model connection.",
+    previewOnlyNotice: "Your idea was captured in this preview only; it was not sent to an AI model or saved.",
     capabilities: "PLATFORM CAPABILITIES", capabilityTitle: "Built to grow with your ambition.",
     capabilityDesc: "Start with the essentials, then expand your workspace as your needs evolve.",
     ctaTitle: "The future doesn't wait.", ctaDesc: "Start your FUTRON journey — one space for bigger ideas.",
@@ -236,7 +238,7 @@ export default function App() {
             <div className="window-bar"><div className="window-dots"><i/><i/><i/></div><span>FUTRON / WORKSPACE</span><span className="window-status"><b/> PREVIEW</span></div>
             <div className="window-body">
               <aside className="window-sidebar"><div className="mini-brand"><Command size={17}/></div><span className="side-active"><Sparkles size={17}/></span><span><MessageSquare size={17}/></span><span><Code2 size={17}/></span><span><Image size={17}/></span><span><GraduationCap size={17}/></span><div className="side-bottom"><ShieldCheck size={17}/></div></aside>
-              <div className="window-main"><div className="preview-label">{t.previewLabel}</div><h3>{t.previewTitle}</h3><div className="suggestion-row"><span><Code2 size={14}/>{rtl ? "ابنِ موقعاً" : "Build a website"}</span><span><FileText size={14}/>{rtl ? "اكتب محتوى" : "Write content"}</span></div><div className="prompt-box"><textarea value={prompt} onChange={e => {setPrompt(e.target.value);setNotice(false);}} placeholder={t.prompt} rows={2}/><button onClick={() => setNotice(true)} aria-label="Preview action"><ArrowUpRight size={18}/></button></div><div className="preview-hint">{notice ? t.promptHint : t.promptHint}</div><div className="window-footer"><span><span className="tiny-live"/> {rtl ? "مساحة تجريبية" : "Preview workspace"}</span><span>FUTRON v0.1</span></div></div>
+              <div className="window-main"><div className="preview-label">{t.previewLabel}</div><h3>{t.previewTitle}</h3><div className="suggestion-row"><span><Code2 size={14}/>{rtl ? "ابنِ موقعاً" : "Build a website"}</span><span><FileText size={14}/>{rtl ? "اكتب محتوى" : "Write content"}</span></div><div className="prompt-box"><textarea value={prompt} onChange={e => {setPrompt(e.target.value);setNotice(false);}} placeholder={t.prompt} rows={2}/><button onClick={() => setNotice(true)} aria-label="Preview action"><ArrowUpRight size={18}/></button></div><div className="preview-hint" role="status" aria-live="polite">{notice ? t.previewOnlyNotice : t.promptHint}</div><div className="window-footer"><span><span className="tiny-live"/> {rtl ? "مساحة تجريبية" : "Preview workspace"}</span><span>FUTRON v0.1</span></div></div>
             </div>
           </div>
         </section>
