@@ -290,3 +290,15 @@ footer{max-width:1320px}
  .auth-heading h2{font-size:22px}
 }
 @media(prefers-reduced-motion:reduce){.auth-overlay,.auth-card{animation:none}}
+
+/* Local-first idea drafts */
+.draft-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:10px}
+.draft-actions button{border:1px solid #8c78ff55;border-radius:7px;background:#8b75ff12;color:#c3b6ff;padding:7px 10px;font:600 9px "Alexandria",sans-serif;cursor:pointer}
+.draft-actions button:hover{background:#8b75ff25;border-color:#a995ff}
+.saved-drafts{display:grid;gap:6px;margin-top:12px;max-height:150px;overflow:auto;padding-inline-end:3px}
+.saved-drafts-title{font:600 9px "Alexandria",sans-serif;color:#a995ff;margin-bottom:2px}
+.saved-draft{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:8px 10px;border:1px solid #8796c52b;border-radius:7px;background:#ffffff08;color:#dce2f4;text-align:start;cursor:pointer}
+.saved-draft span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:9px "Alexandria",sans-serif}
+.saved-draft small{flex-shrink:0;color:#8996b6;font:8px "Space Grotesk",sans-serif}
+.saved-draft:hover{border-color:#a995ff77;background:#8b75ff12}
+@media(max-width:680px){.draft-actions button{min-height:34px}.saved-drafts{max-height:125px}}
