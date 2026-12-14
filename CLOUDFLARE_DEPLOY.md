@@ -1,13 +1,13 @@
-# نشر FUTRON على Cloudflare Pages
+# نشر FUTRON على Cloudflare
 
-هذا الدليل ينشر واجهة FUTRON الحالية فقط. لا ينشئ قاعدة بيانات أو تسجيل دخول أو اتصالاً فعلياً بالذكاء الاصطناعي.
+يتكون المشروع من واجهة Cloudflare Pages وWorker منفصل للـAPI health check.
 
-## الإعداد الأول مرة واحدة
+## واجهة Pages
 
-1. سجّل الدخول إلى Cloudflare وافتح **Workers & Pages**.
+1. افتح Cloudflare **Workers & Pages**.
 2. اختر **Create application** ثم **Pages** ثم **Connect to Git**.
-3. اربط حساب GitHub واختر المستودع `momoh-lang/Futron`.
-4. اضبط إعدادات البناء كالتالي:
+3. اربط حساب GitHub واختر `momoh-lang/Futron`.
+4. اضبط:
    - Production branch: `main`
    - Framework preset: `Vite`
    - Build command: `npm run build`
@@ -15,26 +15,33 @@
    - Root directory: `/`
 5. اضغط **Save and Deploy**.
 
-## النشر بعد ذلك
+أي تحديث جديد على `main` يبدأ نشر Pages تلقائياً إذا ظل تكامل Git مفعلاً.
 
-أي تحديث جديد على فرع `main` سيبدأ عملية نشر تلقائية إذا ظل تكامل Git مفعلاً. راقب حالة البناء من لوحة Cloudflare Pages.
+## متغيرات الواجهة
 
-## ما الذي يعمل حالياً؟
+المشروع يحتوي حالياً على عنوان Supabase ومفتاح publishable عام للمشروع. يمكن تجاوزهما بمتغيرات البناء:
+- `VITE_SUPABASE_URL`
+- `VITE_SUPABASE_PUBLISHABLE_KEY`
 
-- واجهة React وVite.
-- العربية والإنجليزية واتجاه RTL/LTR.
-- التبديل بين الوضعين الداكن والفاتح.
-- معاينة واجهة مساحة العمل.
+مفتاح publishable مصمم للاستخدام في المتصفح. لا تضع أبداً `service_role` أو أي secret key في متغير يبدأ بـ`VITE_`.
 
-## ما الذي لم يتم تفعيله بعد؟
+## Worker
 
-- حسابات المستخدمين وتسجيل الدخول.
-- قاعدة بيانات وملفات سحابية.
-- نماذج الذكاء الاصطناعي والوكلاء.
-- الدفع والاشتراكات والرصيد.
+ملفات Worker موجودة في `workers/api`. قبل النشر:
+1. راجع `workers/api/wrangler.toml`.
+2. غيّر `ALLOWED_ORIGINS` إلى عنوان FUTRON المنشور بالضبط، ولا تستخدم wildcard.
+3. من مجلد `workers/api` شغّل Wrangler deploy بعد ربط حساب Cloudflare.
 
-هذه الوظائف تحتاج خدمات خلفية ومفاتيح API وإعدادات آمنة قبل الإعلان عنها كميزات متاحة. لا تضع مفاتيح سرية داخل ملفات الواجهة أو مستودع GitHub.
+الـWorker الحالي يوفّر `GET /health` فقط، ولا يتصل بقاعدة البيانات ولا يتحقق من JWT حتى الآن.
 
-## الفحص
+## إعداد Supabase Auth
 
-يعمل GitHub Actions على تثبيت الاعتماديات وتشغيل `npm run build` عند كل Push إلى `main` أو Pull Request.
+من لوحة Supabase، أضف عنوان Pages الفعلي وعنوان التطوير المحلي إلى Authentication URL Configuration. فعّل Google وApple فقط بعد إعداد بيانات OAuth الخاصة بكل مزود وعناوين Redirect URI المطلوبة.
+
+## حالة قاعدة البيانات
+
+ملفات SQL موجودة في `supabase/migrations` لكنها لم تُطبّق على المشروع المستضاف بعد؛ أدوات قاعدة البيانات أعادت خطأ مصادقة. لا تعتبر الجداول أو سياسات RLS مفعّلة قبل نجاح التطبيق والتحقق من الجداول والسياسات.
+
+## الاختبارات
+
+GitHub Actions يشغّل `npm test` ثم `npm run build` عند كل Push إلى `main` أو Pull Request.
