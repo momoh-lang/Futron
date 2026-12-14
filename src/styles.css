@@ -142,3 +142,20 @@ footer{max-width:1320px}
  .ecosystem-core{animation:none;transform:translate(-50%,-50%) translateZ(16px)}
 }
 @media(prefers-reduced-motion:reduce){.ecosystem-core{animation:none}.interactive-backdrop{display:none}}
+
+/* Visible motion layer: gentle animated light field behind the ecosystem */
+.hero-art.ecosystem-visual{
+ background:
+  radial-gradient(ellipse at 22% 28%,rgba(65,115,255,.16),transparent 38%),
+  radial-gradient(ellipse at 78% 68%,rgba(122,78,255,.14),transparent 42%),
+  radial-gradient(ellipse at 52% 48%,rgba(40,190,220,.08),transparent 48%);
+ background-size:180% 180%;
+ animation:ecosystem-light-drift 13s ease-in-out infinite alternate;
+}
+@keyframes ecosystem-light-drift{
+ 0%{background-position:0% 20%}
+ 50%{background-position:100% 75%}
+ 100%{background-position:25% 100%}
+}
+.interactive-backdrop{opacity:1}
+@media(prefers-reduced-motion:reduce){.hero-art.ecosystem-visual{animation:none}}
