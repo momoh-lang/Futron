@@ -112,7 +112,8 @@ export default function App() {
   const [theme, setTheme] = useState<Theme>("dark");
   const [menuOpen, setMenuOpen] = useState(false);
   const [prompt, setPrompt] = useState("");
-  const [notice, setNotice] = useState(false);\n  const [activeWorkflow, setActiveWorkflow] = useState<WorkflowKey>("ai");
+  const [notice, setNotice] = useState(false);
+  const [activeWorkflow, setActiveWorkflow] = useState<WorkflowKey>("ai");
   const t = copy[language];
   const rtl = language === "ar";
 
