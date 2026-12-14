@@ -195,6 +195,28 @@ export default function App() {
   const [academyLesson, setAcademyLesson] = useState("web-1");
   const [academyCompleted, setAcademyCompleted] = useState<string[]>([]);
   const [academyStorageReady, setAcademyStorageReady] = useState(true);
+  const [marketSearch, setMarketSearch] = useState("");
+  const [marketFilter, setMarketFilter] = useState("all");
+  const [savedMarketItems, setSavedMarketItems] = useState<string[]>([]);
+
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem("futron.marketplace.saved.v1");
+      if (raw) {
+        const parsed: unknown = JSON.parse(raw);
+        if (Array.isArray(parsed)) setSavedMarketItems(parsed.filter((item): item is string => typeof item === "string").slice(0, 100));
+      }
+    } catch { /* Favorites remain available for this session. */ }
+  }, []);
+
+  const toggleMarketSave = (itemId: string) => {
+    const next = savedMarketItems.includes(itemId)
+      ? savedMarketItems.filter(id => id !== itemId)
+      : [...savedMarketItems, itemId];
+    setSavedMarketItems(next);
+    try { window.localStorage.setItem("futron.marketplace.saved.v1", JSON.stringify(next)); }
+    catch { /* The current session state is still updated. */ }
+  };
 
   useEffect(() => {
     try {
@@ -273,6 +295,20 @@ export default function App() {
 
   const t = copy[language];
   const rtl = language === "ar";
+  const marketplaceItems = [
+    {id:"starter-site",category:"template",price:"free",titleAr:"قالب موقع تعريفي",titleEn:"Starter business website",descriptionAr:"هيكل صفحات بسيط لموقع تعريفي أو شخصي.",descriptionEn:"A clean page structure for a small business or personal site.",tagAr:"قالب موقع",tagEn:"Website template"},
+    {id:"content-brief",category:"template",price:"free",titleAr:"قالب موجز المحتوى",titleEn:"Content brief template",descriptionAr:"نموذج لتنظيم الجمهور والهدف والرسالة قبل الإنتاج.",descriptionEn:"A structured brief for audience, goals, and messaging.",tagAr:"قالب عمل",tagEn:"Workflow template"},
+    {id:"open-source-editor",category:"tool",price:"free",titleAr:"محرر أكواد مفتوح المصدر",titleEn:"Open-source code editor",descriptionAr:"مثال توضيحي لأداة تطوير مجانية ضمن كتالوج FUTRON.",descriptionEn:"A sample listing for a free developer tool in the FUTRON catalog.",tagAr:"أداة",tagEn:"Developer tool"},
+    {id:"web-learning",category:"resource",price:"free",titleAr:"مسار تعلم الويب",titleEn:"Web learning path",descriptionAr:"موارد تمهيدية لفهم HTML وCSS ومبادئ الويب.",descriptionEn:"Introductory resources for HTML, CSS, and web fundamentals.",tagAr:"مورد تعليمي",tagEn:"Learning resource"},
+    {id:"pro-dashboard",category:"template",price:"paid",titleAr:"تصميم لوحة تحكم احترافية",titleEn:"Pro dashboard concept",descriptionAr:"عنصر تجريبي لشرح شكل القوائم المدفوعة مستقبلاً، غير متاح للشراء.",descriptionEn:"A demo of how a paid listing could appear later; not available for purchase.",tagAr:"نموذج مدفوع تجريبي",tagEn:"Paid listing concept"},
+    {id:"creator-kit",category:"tool",price:"paid",titleAr:"حزمة أدوات المبدعين",titleEn:"Creator toolkit concept",descriptionAr:"بطاقة عرض توضيحية فقط؛ لا يوجد بائع أو دفع أو تنزيل فعلي.",descriptionEn:"Display-only concept; no seller, payment, or actual download exists.",tagAr:"نموذج مدفوع تجريبي",tagEn:"Paid listing concept"}
+  ];
+  const visibleMarketItems = marketplaceItems.filter(item => {
+    const text = `${item.titleAr} ${item.titleEn} ${item.descriptionAr} ${item.descriptionEn}`.toLowerCase();
+    const matchesSearch = text.includes(marketSearch.trim().toLowerCase());
+    const matchesFilter = marketFilter === "all" || (marketFilter === "saved" ? savedMarketItems.includes(item.id) : marketFilter === item.price || marketFilter === item.category);
+    return matchesSearch && matchesFilter;
+  });
 
   const capabilities = rtl
     ? ["محادثات ومساعدون أذكياء", "بحث واكتشاف", "تفاعل صوتي", "إدارة الملفات", "مشاريع ومساحات عمل", "أمان وخصوصية", "تجربة متعددة اللغات", "منظومة أدوات متكاملة"]
@@ -415,13 +451,44 @@ export default function App() {
             <span className="module-detail-kicker">{rtl ? "مساحة الوحدة" : "MODULE SPACE"}</span>
             <h2 id="module-detail-title">{t.modules[activeModule][0]}</h2>
             <p className="module-detail-description">{t.modules[activeModule][1]}</p>
+            {activeModule === 4 && (
+              <div className="marketplace-local-workspace">
+                <div className="ai-local-label">{rtl ? "سوق FUTRON التجريبي" : "FUTRON MARKETPLACE PREVIEW"}</div>
+                <p className="marketplace-intro">{rtl ? "كتالوج محلي تجريبي للأدوات والقوالب والموارد. العناصر المعروضة أمثلة وليست عروضاً من بائعين حقيقيين." : "A local sample catalog of tools, templates, and resources. Listings are examples, not offers from real sellers."}</p>
+                <label className="marketplace-search-label" htmlFor="futron-market-search">{rtl ? "ابحث في السوق" : "Search marketplace"}</label>
+                <input id="futron-market-search" value={marketSearch} onChange={event => setMarketSearch(event.target.value)} placeholder={rtl ? "ابحث عن قالب أو أداة أو مورد..." : "Search templates, tools, or resources..."}/>
+                <div className="marketplace-filters" role="group" aria-label={rtl ? "تصفية عناصر السوق" : "Marketplace filters"}>
+                  {[
+                    ["all",rtl ? "الكل" : "All"],
+                    ["free",rtl ? "مجاني" : "Free"],
+                    ["paid",rtl ? "مدفوع تجريبي" : "Paid concepts"],
+                    ["template",rtl ? "قوالب" : "Templates"],
+                    ["tool",rtl ? "أدوات" : "Tools"],
+                    ["resource",rtl ? "موارد" : "Resources"],
+                    ["saved",rtl ? "المحفوظات" : "Saved"]
+                  ].map(([value,label]) => <button key={value} type="button" className={marketFilter===value?"active":""} aria-pressed={marketFilter===value} onClick={()=>setMarketFilter(value)}>{label}</button>)}
+                </div>
+                <div className="marketplace-grid">
+                  {visibleMarketItems.map(item => (
+                    <article className="marketplace-item" key={item.id}>
+                      <div className="marketplace-item-top"><span className="marketplace-item-icon">{item.category==="template"?"▧":item.category==="tool"?"⌘":"✦"}</span><span className={item.price==="free"?"marketplace-price free":"marketplace-price demo"}>{item.price==="free"?(rtl?"مجاني":"FREE"):(rtl?"مدفوع · عرض فقط":"PAID · DEMO ONLY")}</span></div>
+                      <span className="marketplace-item-tag">{rtl?item.tagAr:item.tagEn}</span>
+                      <h3>{rtl?item.titleAr:item.titleEn}</h3>
+                      <p>{rtl?item.descriptionAr:item.descriptionEn}</p>
+                      <button type="button" className={savedMarketItems.includes(item.id)?"marketplace-save saved":"marketplace-save"} onClick={()=>toggleMarketSave(item.id)} aria-pressed={savedMarketItems.includes(item.id)}>{savedMarketItems.includes(item.id)?(rtl?"تم الحفظ":"Saved"):(rtl?"حفظ العنصر":"Save item")} <span>{savedMarketItems.includes(item.id)?"★":"☆"}</span></button>
+                    </article>
+                  ))}
+                  {visibleMarketItems.length===0 && <div className="marketplace-empty">{rtl?"لا توجد عناصر تطابق البحث أو التصفية.":"No listings match this search or filter."}</div>}
+                </div>
+                <p className="ai-local-disclaimer">{rtl?"الكتالوج تجريبي ومحلي. لا توجد عمليات شراء أو مدفوعات أو بائعون حقيقيون، والعناصر المدفوعة مجرد نماذج عرض غير قابلة للشراء.":"This is a local demo catalog. There are no purchases, payments, or real sellers; paid entries are display concepts and cannot be purchased."}</p>
+              </div>
+            )}
             {activeModule === 3 && (() => {
               const courses = academyCourses[language];
               const course = courses.find(item => item.id === academyCourse) ?? courses[0];
               const lesson = course.lessons.find(item => item.id === academyLesson) ?? course.lessons[0];
               const total = courses.reduce((sum,item) => sum + item.lessons.length,0);
               const done = academyCompleted.filter(id => courses.some(item => item.lessons.some(entry => entry.id === id))).length;
-              const courseDone = course.lessons.filter(item => academyCompleted.includes(item.id)).length;
               return <div className="academy-local-workspace">
                 <div className="ai-local-label">{rtl ? "أكاديمية FUTRON" : "FUTRON ACADEMY"}</div>
                 <p className="academy-intro">{rtl ? "مسارات قصيرة للمبتدئين. افتح الدرس، اقرأ الشرح، ونفّذ المهمة بنفسك." : "Beginner-friendly paths. Open a lesson, read the guide, and complete the task yourself."}</p>
