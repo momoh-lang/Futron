@@ -88,18 +88,6 @@ export default function App() {
   const t = copy[language];
   const rtl = language === "ar";
 
-  const handleSceneMove = (event: React.PointerEvent<HTMLDivElement>) => {
-    const bounds = event.currentTarget.getBoundingClientRect();
-    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-    event.currentTarget.style.setProperty("--pointer-x", `${x * 18}deg`);
-    event.currentTarget.style.setProperty("--pointer-y", `${y * -14}deg`);
-  };
-  const resetScene = (event: React.PointerEvent<HTMLDivElement>) => {
-    event.currentTarget.style.setProperty("--pointer-x", "0deg");
-    event.currentTarget.style.setProperty("--pointer-y", "0deg");
-  };
-
   const capabilities = rtl
     ? ["محادثات ومساعدون أذكياء", "بحث واكتشاف", "تفاعل صوتي", "إدارة الملفات", "مشاريع ومساحات عمل", "أمان وخصوصية", "تجربة متعددة اللغات", "منظومة أدوات متكاملة"]
     : ["AI conversations & assistants", "Search & discovery", "Voice interaction", "File management", "Projects & workspaces", "Security & privacy", "Multilingual experience", "Connected tool ecosystem"];
