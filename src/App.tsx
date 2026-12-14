@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import InteractiveBackdrop from "./components/InteractiveBackdrop";
 import LoginPage from "./features/auth/LoginPage";
 import {
@@ -37,6 +37,7 @@ const copy = {
     previewLabel: "معاينة الواجهة", previewTitle: "ماذا تريد أن تنجز اليوم؟",
     prompt: "اكتب فكرة أو مهمة تريد العمل عليها...", promptHint: "هذه معاينة للواجهة وليست اتصالاً فعلياً بنموذج ذكاء اصطناعي.",
     previewOnlyNotice: "تم التقاط فكرتك في هذه المعاينة فقط؛ لم يتم إرسالها إلى نموذج AI أو حفظها.",
+    saveDraft: "احفظ الفكرة على هذا الجهاز", savedDrafts: "الأفكار المحفوظة", noDrafts: "لا توجد أفكار محفوظة بعد.", clearDrafts: "مسح الكل", draftSaved: "تم حفظ الفكرة على هذا الجهاز فقط.", draftStorageError: "تعذر الحفظ على هذا الجهاز. تحقق من مساحة التخزين وإعدادات المتصفح.",
     capabilities: "إمكانيات المنصة", capabilityTitle: "مصممة لتكبر مع طموحك.",
     capabilityDesc: "ابدأ بالأساسيات، ثم وسّع مساحة عملك مع تطور احتياجاتك.",
     ctaTitle: "المستقبل لا ينتظر.", ctaDesc: "ابدأ رحلتك مع FUTRON — مساحة واحدة لأفكار أكبر.",
@@ -70,6 +71,7 @@ const copy = {
     previewLabel: "INTERFACE PREVIEW", previewTitle: "What would you like to create today?",
     prompt: "Describe an idea or task to work on...", promptHint: "This is an interface preview, not a live AI model connection.",
     previewOnlyNotice: "Your idea was captured in this preview only; it was not sent to an AI model or saved.",
+    saveDraft: "Save idea on this device", savedDrafts: "Saved ideas", noDrafts: "No saved ideas yet.", clearDrafts: "Clear all", draftSaved: "Idea saved on this device only.", draftStorageError: "Could not save on this device. Check browser storage settings and available space.",
     capabilities: "PLATFORM CAPABILITIES", capabilityTitle: "Built to grow with your ambition.",
     capabilityDesc: "Start with the essentials, then expand your workspace as your needs evolve.",
     ctaTitle: "The future doesn't wait.", ctaDesc: "Start your FUTRON journey — one space for bigger ideas.",
@@ -83,6 +85,7 @@ const copy = {
 const iconMap = [MessageSquare, Code2, WandSparkles, GraduationCap, Store, Workflow];
 const capabilityIcons = [Bot, Search, Mic2, FileText, Layers3, ShieldCheck, Globe2, Boxes];
 type WorkflowKey = "ai" | "build" | "create" | "learn";
+type WorkspaceDraft = { id: string; content: string; createdAt: string };
 
 const workflowContent = {
   ar: {
@@ -116,8 +119,54 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [prompt, setPrompt] = useState("");
   const [notice, setNotice] = useState(false);
+  const [savedDrafts, setSavedDrafts] = useState<WorkspaceDraft[]>([]);
+  const [draftStatus, setDraftStatus] = useState("");
   const [activeWorkflow, setActiveWorkflow] = useState<WorkflowKey>("ai");
   const [authOpen, setAuthOpen] = useState(false);
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem("futron.workspace.drafts.v1");
+      if (!raw) return;
+      const parsed: unknown = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        const valid = parsed.filter((item): item is WorkspaceDraft =>
+          Boolean(item && typeof item.id === "string" && typeof item.content === "string" && typeof item.createdAt === "string")
+        ).slice(0, 5);
+        setSavedDrafts(valid);
+      }
+    } catch {
+      setDraftStatus("unavailable");
+    }
+  }, []);
+
+  const saveDraft = () => {
+    const content = prompt.trim();
+    if (!content) {
+      setNotice(true);
+      setDraftStatus("empty");
+      return;
+    }
+    const next = [{ id: `draft-${Date.now()}`, content, createdAt: new Date().toISOString() }, ...savedDrafts].slice(0, 5);
+    try {
+      window.localStorage.setItem("futron.workspace.drafts.v1", JSON.stringify(next));
+      setSavedDrafts(next);
+      setDraftStatus("saved");
+      setNotice(false);
+    } catch {
+      setDraftStatus("unavailable");
+    }
+  };
+
+  const clearDrafts = () => {
+    try {
+      window.localStorage.removeItem("futron.workspace.drafts.v1");
+      setSavedDrafts([]);
+      setDraftStatus("");
+    } catch {
+      setDraftStatus("unavailable");
+    }
+  };
+
   const t = copy[language];
   const rtl = language === "ar";
 
@@ -238,7 +287,7 @@ export default function App() {
             <div className="window-bar"><div className="window-dots"><i/><i/><i/></div><span>FUTRON / WORKSPACE</span><span className="window-status"><b/> PREVIEW</span></div>
             <div className="window-body">
               <aside className="window-sidebar"><div className="mini-brand"><Command size={17}/></div><span className="side-active"><Sparkles size={17}/></span><span><MessageSquare size={17}/></span><span><Code2 size={17}/></span><span><Image size={17}/></span><span><GraduationCap size={17}/></span><div className="side-bottom"><ShieldCheck size={17}/></div></aside>
-              <div className="window-main"><div className="preview-label">{t.previewLabel}</div><h3>{t.previewTitle}</h3><div className="suggestion-row"><span><Code2 size={14}/>{rtl ? "ابنِ موقعاً" : "Build a website"}</span><span><FileText size={14}/>{rtl ? "اكتب محتوى" : "Write content"}</span></div><div className="prompt-box"><textarea value={prompt} onChange={e => {setPrompt(e.target.value);setNotice(false);}} placeholder={t.prompt} rows={2}/><button onClick={() => setNotice(true)} aria-label="Preview action"><ArrowUpRight size={18}/></button></div><div className="preview-hint" role="status" aria-live="polite">{notice ? t.previewOnlyNotice : t.promptHint}</div><div className="window-footer"><span><span className="tiny-live"/> {rtl ? "مساحة تجريبية" : "Preview workspace"}</span><span>FUTRON v0.1</span></div></div>
+              <div className="window-main"><div className="preview-label">{t.previewLabel}</div><h3>{t.previewTitle}</h3><div className="suggestion-row"><span><Code2 size={14}/>{rtl ? "ابنِ موقعاً" : "Build a website"}</span><span><FileText size={14}/>{rtl ? "اكتب محتوى" : "Write content"}</span></div><div className="prompt-box"><textarea value={prompt} onChange={e => {setPrompt(e.target.value);setNotice(false);}} placeholder={t.prompt} rows={2}/><button onClick={() => setNotice(true)} aria-label="Preview action"><ArrowUpRight size={18}/></button></div><div className="preview-hint" role="status" aria-live="polite">{draftStatus === "saved" ? t.draftSaved : draftStatus === "unavailable" ? t.draftStorageError : notice ? t.previewOnlyNotice : t.promptHint}</div><div className="draft-actions"><button type="button" onClick={saveDraft}>{t.saveDraft}</button>{savedDrafts.length > 0 && <button type="button" onClick={clearDrafts}>{t.clearDrafts}</button>}</div>{savedDrafts.length > 0 && <div className="saved-drafts"><div className="saved-drafts-title">{t.savedDrafts} ({savedDrafts.length}/5)</div>{savedDrafts.map(draft => <button type="button" key={draft.id} className="saved-draft" onClick={() => {setPrompt(draft.content);setDraftStatus("");setNotice(false);}}><span>{draft.content}</span><small>{new Date(draft.createdAt).toLocaleDateString(language === "ar" ? "ar-EG" : "en-US")}</small></button>)}</div>}{draftStatus === "empty" && <div className="preview-hint" role="status">{rtl ? "اكتب فكرتك أولاً قبل الحفظ." : "Write an idea before saving."}</div>}<div className="window-footer"><span><span className="tiny-live"/> {rtl ? "مساحة تجريبية" : "Preview workspace"}</span><span>FUTRON v0.1</span></div></div>
             </div>
           </div>
         </section>
