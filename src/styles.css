@@ -108,3 +108,37 @@ footer{max-width:1320px}
 }
 @media(max-width:370px){.ecosystem-node{width:96px}.ecosystem-map{height:280px}.hero-art.ecosystem-visual{height:335px}}
 @media(prefers-reduced-motion:reduce){.ecosystem-visual:before{animation:none}}
+
+/* FUTRON immersive spatial layer — inspired by real-time 3D storytelling */
+.hero-art.ecosystem-visual{position:relative;isolation:isolate;overflow:visible;perspective:1100px}
+.interactive-backdrop{position:absolute;inset:-8% -10%;width:120%;height:116%;z-index:0;pointer-events:auto;touch-action:pan-y;opacity:.95}
+.ecosystem-visual .visual-heading,.ecosystem-visual .ecosystem-map,.ecosystem-visual .art-caption{z-index:2}
+.ecosystem-map{transform-style:preserve-3d;transform:rotateX(5deg);z-index:2}
+.ecosystem-map:before{width:78%;height:56%;border-color:#91a5ff38;box-shadow:0 0 35px #7788ff12;transform:translate(-50%,-50%) rotateX(65deg) rotateZ(-18deg)}
+.ecosystem-map:after{width:94%;height:72%;border-color:#6bd7ed28;transform:translate(-50%,-50%) rotateX(68deg) rotateZ(24deg)}
+.ecosystem-lines i{height:1px;background:linear-gradient(90deg,#a394ff75,#5ed6ef38,transparent);filter:drop-shadow(0 0 5px #8c81ff55)}
+.ecosystem-core{transform:translate(-50%,-50%) translateZ(35px);border-radius:27px;background:linear-gradient(145deg,#35436b 0%,#1a2442 42%,#0d1429 100%);box-shadow:0 22px 55px #0206179c,0 0 0 1px #b8c8ff25,0 0 55px #7765ff30,inset 0 1px 0 #ffffff55,inset 0 -18px 35px #0308178a;animation:core-float 7s ease-in-out infinite}
+.ecosystem-core:before{content:"";position:absolute;inset:8px;border-radius:20px;border:1px solid #d4ddff18;pointer-events:none}
+.core-mark{box-shadow:0 8px 25px #8370ff30,inset 0 1px 0 #ffffff45}
+.ecosystem-node{transform-style:preserve-3d;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:linear-gradient(145deg,#253354eF,#111a30eF);box-shadow:0 18px 42px #02061780,0 0 0 1px #aabaff12,inset 0 1px 0 #ffffff25;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}
+.ecosystem-node:hover{transform:translateY(-7px) translateZ(24px);box-shadow:0 25px 50px #0206179c,0 0 28px #8275ff28,inset 0 1px 0 #ffffff35}
+.node-ai{transform:translateX(-50%) translateZ(18px)}.node-ai:hover{transform:translateX(-50%) translateY(-7px) translateZ(28px)}
+.node-learn{transform:translateX(-50%) translateZ(18px)}.node-learn:hover{transform:translateX(-50%) translateY(-7px) translateZ(28px)}
+.node-build,.node-create,.node-market,.node-flow{transform:translateZ(14px)}
+.visual-heading{padding:9px 14px;border:1px solid #9caeff25;border-radius:30px;background:#101a32a8;box-shadow:0 8px 30px #0003}
+.ecosystem-visual .art-caption{color:#8492b5}
+.light .ecosystem-node{backdrop-filter:blur(12px);background:linear-gradient(145deg,#ffffffed,#edf1ffed);box-shadow:0 18px 40px #39446b20,inset 0 1px 0 #ffffff}
+.light .ecosystem-core{background:linear-gradient(145deg,#fff,#dfe7ff 55%,#cdd9f7);box-shadow:0 20px 50px #52618b30,0 0 45px #8a7bff24,inset 0 1px 0 #fff}
+@keyframes core-float{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@media(max-width:900px){.hero-art.ecosystem-visual{perspective:900px}.interactive-backdrop{inset:-4% -8%;width:116%;height:108%}}
+@media(max-width:680px){
+ .hero-art.ecosystem-visual{perspective:850px;overflow:visible}
+ .interactive-backdrop{inset:-7% -10%;width:120%;height:114%;opacity:.75}
+ .ecosystem-map{transform:rotateX(3deg) scale(.98)}
+ .ecosystem-node{backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);box-shadow:0 10px 22px #02061772,inset 0 1px 0 #ffffff20}
+ .ecosystem-node:hover{transform:none}
+ .node-ai,.node-learn{transform:translateX(-50%)}
+ .node-build,.node-create,.node-market,.node-flow{transform:none}
+ .ecosystem-core{animation:none;transform:translate(-50%,-50%) translateZ(16px)}
+}
+@media(prefers-reduced-motion:reduce){.ecosystem-core{animation:none}.interactive-backdrop{display:none}}
