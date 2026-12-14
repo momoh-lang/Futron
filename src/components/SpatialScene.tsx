@@ -67,11 +67,11 @@ export default function SpatialScene(){
   const res=gl.getUniformLocation(program,"resolution"),tm=gl.getUniformLocation(program,"time"),ptr=gl.getUniformLocation(program,"pointer");
   let frame=0, start=performance.now(), px=0,py=0,active=true,visible=true,lastFrame=0;
   const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const resize=()=>{const dpr=Math.min(window.devicePixelRatio||1,1)*.78;const w=Math.max(1,Math.floor(canvas.clientWidth*dpr)),h=Math.max(1,Math.floor(canvas.clientHeight*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h);}};
+  const resize=()=>{const dpr=Math.min(window.devicePixelRatio||1,1)*.62;const w=Math.max(1,Math.floor(canvas.clientWidth*dpr)),h=Math.max(1,Math.floor(canvas.clientHeight*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h);}};
   const move=(e:PointerEvent)=>{const r=canvas.getBoundingClientRect();px=((e.clientX-r.left)/r.width-.5)*2;py=((e.clientY-r.top)/r.height-.5)*-2;};
   canvas.addEventListener("pointermove",move,{passive:true});
   const observer=new ResizeObserver(resize);observer.observe(canvas);resize();
-  const draw=(now:number)=>{if(!active||!visible)return;if(now-lastFrame>=33){resize();gl.uniform2f(res,canvas.width,canvas.height);gl.uniform1f(tm,reduced?0:(now-start)/1000);gl.uniform2f(ptr,px,py);gl.drawArrays(gl.TRIANGLES,0,6);lastFrame=now;}if(!reduced)frame=requestAnimationFrame(draw);};
+  const draw=(now:number)=>{if(!active||!visible)return;if(now-lastFrame>=42){resize();gl.uniform2f(res,canvas.width,canvas.height);gl.uniform1f(tm,reduced?0:(now-start)/1000);gl.uniform2f(ptr,px,py);gl.drawArrays(gl.TRIANGLES,0,6);lastFrame=now;}if(!reduced)frame=requestAnimationFrame(draw);};
   const inView=new IntersectionObserver(entries=>{visible=entries[0]?.isIntersecting??false;if(visible&&active&&!reduced){cancelAnimationFrame(frame);frame=requestAnimationFrame(draw);}else cancelAnimationFrame(frame);});
   inView.observe(canvas);
   const visibility=()=>{active=!document.hidden;if(active&&!reduced)frame=requestAnimationFrame(draw);else cancelAnimationFrame(frame);};
