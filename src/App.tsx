@@ -1,5 +1,4 @@
 import { useState } from "react";
-import SpatialScene from "./components/SpatialScene";
 import {
   ArrowUpRight, ArrowLeft, Sparkles, Command, Menu, X, Sun, Moon,
   MessageSquare, Bot, Code2, Image, GraduationCap, Store, Workflow,
@@ -139,15 +138,19 @@ export default function App() {
             </div>
             <div className="hero-proof"><div className="proof-line"/><span>{t.trusted}</span></div>
           </div>
-          <div className="hero-art" aria-label="FUTRON interactive WebGL 3D energy core" onPointerMove={handleSceneMove} onPointerLeave={resetScene}>
-            <SpatialScene />
-            <div className="orbit orbit-a"/><div className="orbit orbit-b"/><div className="orbit orbit-c"/>
-            <div className="core-glow"/>
-            <div className="core"><div className="core-inner"><Command size={76} strokeWidth={1.2}/></div></div>
-            <div className="float-card float-ai"><span className="float-icon purple"><Sparkles size={17}/></span><span><b>FUTRON AI</b><small>Intelligence layer</small></span><span className="live-dot"/></div>
-            <div className="float-card float-build"><span className="float-icon blue"><Code2 size={17}/></span><span><b>BUILD</b><small>Ideas into products</small></span></div>
-            <div className="float-card float-create"><span className="float-icon pink"><WandSparkles size={17}/></span><span><b>CREATE</b><small>Make something new</small></span></div>
-            <div className="art-caption"><span>01 / 04</span><span>ONE CONNECTED UNIVERSE</span></div>
+          <div className="hero-art ecosystem-visual" aria-label="FUTRON connected tools">
+            <div className="visual-heading"><span className="visual-live"/><span>THE FUTRON ECOSYSTEM</span><small>ONE SPACE · MANY POSSIBILITIES</small></div>
+            <div className="ecosystem-map">
+              <div className="ecosystem-lines" aria-hidden="true"><i/><i/><i/><i/><i/><i/></div>
+              <a className="ecosystem-node node-ai" href="#platform"><span><Sparkles size={22}/></span><b>FUTRON AI</b><small>Think & explore</small></a>
+              <a className="ecosystem-node node-build" href="#platform"><span><Code2 size={22}/></span><b>BUILD</b><small>Apps & websites</small></a>
+              <a className="ecosystem-node node-create" href="#platform"><span><WandSparkles size={22}/></span><b>CREATE</b><small>Creative studio</small></a>
+              <a className="ecosystem-node node-learn" href="#platform"><span><GraduationCap size={22}/></span><b>LEARN</b><small>Future skills</small></a>
+              <a className="ecosystem-node node-market" href="#platform"><span><Store size={22}/></span><b>MARKET</b><small>Tools & ideas</small></a>
+              <a className="ecosystem-node node-flow" href="#platform"><span><Workflow size={22}/></span><b>AUTOMATE</b><small>Connected work</small></a>
+              <div className="ecosystem-core"><span className="core-mark"><Command size={34}/></span><b>FUTRON</b><small>ALL IN ONE</small></div>
+            </div>
+            <div className="art-caption"><span>CONNECTED BY DESIGN</span><span>01 — 06 MODULES</span></div>
           </div>
           <div className="hero-stats">
             <div><strong>01</strong><span>{t.stat1}</span></div><div><strong>AI+</strong><span>{t.stat2}</span></div><div><strong>∞</strong><span>{t.stat3}</span></div>
