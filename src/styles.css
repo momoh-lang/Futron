@@ -397,3 +397,11 @@ footer{max-width:1320px}
 .price-button{font-family:inherit;cursor:pointer}
 .price-button:hover{filter:brightness(1.08)}
 @media(max-width:680px){.suggestion-row{display:flex;flex-wrap:wrap;gap:7px}.suggestion-row button{min-height:38px}}
+
+
+/* Saved draft row actions */
+.saved-draft-row{display:flex;align-items:stretch;gap:6px;min-width:0}
+.saved-draft-row .saved-draft{flex:1;min-width:0}
+.saved-draft-delete{flex:0 0 auto;padding:0 9px;border:1px solid #d9777740;border-radius:6px;background:#d9777710;color:#e7a0a0;font:600 8px "Alexandria",sans-serif;cursor:pointer}
+.saved-draft-delete:hover{background:#d9777720;border-color:#e58d8d88}
+.saved-draft-delete:focus-visible{outline:2px solid #e7a0a0;outline-offset:3px}
