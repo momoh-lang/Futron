@@ -145,6 +145,10 @@ export default function App() {
   const [activeModule, setActiveModule] = useState<number | null>(null);
   const [aiPrompt, setAiPrompt] = useState("");
   const [aiPreview, setAiPreview] = useState("");
+  const [projectName, setProjectName] = useState("");
+  const [projectIdea, setProjectIdea] = useState("");
+  const [projectPlan, setProjectPlan] = useState("");
+
   useEffect(() => {
     try {
       const raw = window.localStorage.getItem("futron.workspace.drafts.v1");
@@ -345,6 +349,38 @@ export default function App() {
             <span className="module-detail-kicker">{rtl ? "مساحة الوحدة" : "MODULE SPACE"}</span>
             <h2 id="module-detail-title">{t.modules[activeModule][0]}</h2>
             <p className="module-detail-description">{t.modules[activeModule][1]}</p>
+            {activeModule === 1 && (
+              <div className="build-local-workspace">
+                <div className="ai-local-label">{rtl ? "استوديو تطوير محلي" : "LOCAL DEVELOPMENT STUDIO"}</div>
+                <label htmlFor="futron-project-name">{rtl ? "اسم المشروع" : "Project name"}</label>
+                <input id="futron-project-name" value={projectName} onChange={event => { setProjectName(event.target.value); setProjectPlan(""); }} maxLength={60} placeholder={rtl ? "مثال: متجري الإلكتروني" : "Example: My online store"}/>
+                <label htmlFor="futron-project-idea">{rtl ? "اشرح فكرتك باختصار" : "Describe your idea"}</label>
+                <textarea id="futron-project-idea" value={projectIdea} onChange={event => { setProjectIdea(event.target.value); setProjectPlan(""); }} rows={4} maxLength={1200} placeholder={rtl ? "ما المشكلة التي يحلها المشروع؟ ومن سيستخدمه؟" : "What problem will it solve, and who will use it?"}/>
+                <button type="button" className="button button-primary ai-local-submit" disabled={!projectName.trim() || !projectIdea.trim()} onClick={() => setProjectPlan(projectIdea.trim())}>{rtl ? "جهّز خطة المشروع" : "Create project plan"} <ArrowUpRight size={16}/></button>
+                {projectPlan && <div className="build-plan-result" role="status">
+                  <b>{rtl ? "خطة بداية المشروع" : "Project starter plan"}</b>
+                  <h4>{projectName.trim()}</h4>
+                  <p>{projectPlan}</p>
+                  <ol>{(rtl ? ["تحديد المستخدمين والهدف الأساسي","رسم الصفحات والوظائف المطلوبة","اختيار التقنيات وتجهيز هيكل المشروع","تنفيذ الوظائف الأساسية","اختبار الاستخدام والأمان قبل الإطلاق"] : ["Define users and the primary goal","Map required pages and features","Choose the stack and scaffold the project","Implement the core features","Test usability and security before launch"]).map(step => <li key={step}>{step}</li>)}</ol>
+                  <button type="button" className="build-download" onClick={() => {
+                    const heading = rtl ? "خطة مشروع FUTRON" : "FUTRON Project Plan";
+                    const steps = rtl ? ["تحديد المستخدمين والهدف الأساسي","رسم الصفحات والوظائف المطلوبة","اختيار التقنيات وتجهيز هيكل المشروع","تنفيذ الوظائف الأساسية","اختبار الاستخدام والأمان قبل الإطلاق"] : ["Define users and the primary goal","Map required pages and features","Choose the stack and scaffold the project","Implement the core features","Test usability and security before launch"];
+                    const markdown = `# ${projectName.trim()}\n\n## ${heading}\n\n${projectPlan}\n\n## ${rtl ? "خطوات التنفيذ" : "Implementation steps"}\n\n${steps.map((step, index) => `${index + 1}. [ ] ${step}`).join("\n")}\n\n---\n${rtl ? "تم إنشاء هذه الخطة محلياً بواسطة FUTRON. لم يتم إنشاء كود أو الاتصال بخدمة خارجية." : "Generated locally by FUTRON. No code was generated and no external service was contacted."}\n`;
+                    const blob = new Blob([markdown], { type: "text/markdown;charset=utf-8" });
+                    const url = URL.createObjectURL(blob);
+                    const link = document.createElement("a");
+                    link.href = url;
+                    link.download = `${projectName.trim().replace(/[^a-z0-9-_]+/gi, "-").replace(/^-|-$/g, "") || "futron-project"}-plan.md`;
+                    document.body.appendChild(link);
+                    link.click();
+                    link.remove();
+                    URL.revokeObjectURL(url);
+                  }}>{rtl ? "تحميل الخطة كملف Markdown" : "Download plan as Markdown"} <FileText size={15}/></button>
+                  <small>{rtl ? "هذه خطة تنظيمية أولية فقط؛ لم يتم إنشاء ملفات كود أو تشغيل أدوات بناء." : "This is an initial planning document only; no source files were generated and no build tools ran."}</small>
+                </div>}
+                <p className="ai-local-disclaimer">{rtl ? "الأدوات هنا تعمل محلياً على جهازك. ربط محرر الكود والبناء الفعلي سيأتي لاحقاً." : "These tools run locally in your browser. A connected code editor and real build system will come later."}</p>
+              </div>
+            )}
             {activeModule === 0 && (
               <div className="ai-local-workspace">
                 <div className="ai-local-label">{rtl ? "مساحة تجربة محلية" : "LOCAL WORKSPACE PREVIEW"}</div>
