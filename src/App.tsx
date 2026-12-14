@@ -143,6 +143,8 @@ export default function App() {
   const [activeWorkflow, setActiveWorkflow] = useState<WorkflowKey>("ai");
   const [authOpen, setAuthOpen] = useState(false);
   const [activeModule, setActiveModule] = useState<number | null>(null);
+  const [aiPrompt, setAiPrompt] = useState("");
+  const [aiPreview, setAiPreview] = useState("");
   useEffect(() => {
     try {
       const raw = window.localStorage.getItem("futron.workspace.drafts.v1");
@@ -343,6 +345,16 @@ export default function App() {
             <span className="module-detail-kicker">{rtl ? "مساحة الوحدة" : "MODULE SPACE"}</span>
             <h2 id="module-detail-title">{t.modules[activeModule][0]}</h2>
             <p className="module-detail-description">{t.modules[activeModule][1]}</p>
+            {activeModule === 0 && (
+              <div className="ai-local-workspace">
+                <div className="ai-local-label">{rtl ? "مساحة تجربة محلية" : "LOCAL WORKSPACE PREVIEW"}</div>
+                <label htmlFor="futron-ai-idea">{rtl ? "اكتب فكرتك أو المهمة التي تريد تنظيمها" : "Describe the idea or task you want to organize"}</label>
+                <textarea id="futron-ai-idea" value={aiPrompt} onChange={event => { setAiPrompt(event.target.value); setAiPreview(""); }} rows={4} placeholder={rtl ? "مثال: أريد إنشاء متجر إلكتروني..." : "Example: I want to build an online store..."}/>
+                <button type="button" className="button button-primary ai-local-submit" disabled={!aiPrompt.trim()} onClick={() => setAiPreview(aiPrompt.trim())}>{rtl ? "إنشاء معاينة للمهمة" : "Preview task"} <ArrowUpRight size={16}/></button>
+                {aiPreview && <div className="ai-local-result" role="status"><b>{rtl ? "مسودتك المحلية" : "Your local draft"}</b><p>{aiPreview}</p><small>{rtl ? "تم عرض النص على هذا الجهاز فقط. لم يتم الاتصال بنموذج ذكاء اصطناعي أو إرسال بيانات." : "Displayed on this device only. No AI model was contacted and no data was sent."}</small></div>}
+                <p className="ai-local-disclaimer">{rtl ? "هذه تجربة واجهة تعمل محلياً فقط، وليست مساعداً ذكياً متصلاً بعد." : "This is a local interface prototype, not a connected AI assistant yet."}</p>
+              </div>
+            )}
             <div className="module-detail-status"><span className="module-status-dot"/>{rtl ? "واجهة الوحدة قيد التطوير" : "Module interface in development"}</div>
             <div className="module-detail-features">
               {moduleDetails[language][activeModule].map((feature, index) => <div className="module-detail-feature" key={feature}><span>0{index + 1}</span><b>{feature}</b><Check size={16}/></div>)}
