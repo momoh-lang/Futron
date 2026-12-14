@@ -515,3 +515,29 @@ footer{max-width:1320px}
 .academy-complete.done{border-color:#55bd9b66;background:#55bd9b14;color:#65cba8}
 .academy-storage-warning{color:#d79a55;font-size:9px}
 @media(max-width:640px){.academy-course-grid{grid-template-columns:1fr}.academy-course-card>small{min-height:0}.academy-lesson-layout{grid-template-columns:1fr}}
+
+
+/* FUTRON Marketplace — local catalog prototype */
+.marketplace-local-workspace{display:grid;gap:13px;margin:24px 0 8px}
+.marketplace-intro{margin:0;color:var(--muted);font-size:11px;line-height:2}
+.marketplace-search-label{font-size:11px;font-weight:600;margin-top:5px}
+.marketplace-local-workspace>input{width:100%;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--text);padding:12px 14px;outline:none}
+.marketplace-local-workspace>input:focus{border-color:#9279ff;box-shadow:0 0 0 3px #9279ff20}
+.marketplace-filters{display:flex;flex-wrap:wrap;gap:7px}
+.marketplace-filters button{border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--muted);padding:8px 11px;font-size:10px;cursor:pointer}
+.marketplace-filters button.active{border-color:#8d75ff88;background:#8d75ff20;color:var(--text)}
+.marketplace-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.marketplace-item{min-width:0;border:1px solid var(--line);border-radius:14px;padding:15px;background:var(--card);display:flex;flex-direction:column;gap:9px}
+.marketplace-item-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.marketplace-item-icon{height:34px;width:34px;border-radius:10px;display:grid;place-items:center;background:#8061ff20;color:#b9a7ff;font-size:19px}
+.marketplace-price{font:700 9px "Space Grotesk",sans-serif;letter-spacing:.5px;padding:6px 8px;border-radius:999px}
+.marketplace-price.free{background:#45c99a18;color:#62dcb2}
+.marketplace-price.demo{background:#e5a84b18;color:#e9b86b}
+.marketplace-item-tag{color:#a995ff;font-size:9px}
+.marketplace-item h3{margin:0;font-size:12px;line-height:1.7}
+.marketplace-item p{margin:0;color:var(--muted);font-size:10px;line-height:1.9;flex:1}
+.marketplace-save{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:9px;background:transparent;color:var(--text);padding:8px 10px;font-size:10px;cursor:pointer}
+.marketplace-save span{font-size:16px;color:#a995ff}
+.marketplace-save.saved{border-color:#8d75ff70;background:#8d75ff14}
+.marketplace-empty{grid-column:1/-1;padding:22px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);text-align:center;font-size:11px}
+@media(max-width:600px){.marketplace-grid{grid-template-columns:1fr}.marketplace-filters{gap:6px}.marketplace-filters button{padding:7px 9px}}
