@@ -86,6 +86,44 @@ const iconMap = [MessageSquare, Code2, WandSparkles, GraduationCap, Store, Workf
 const capabilityIcons = [Bot, Search, Mic2, FileText, Layers3, ShieldCheck, Globe2, Boxes];
 type WorkflowKey = "ai" | "build" | "create" | "learn";
 type WorkspaceDraft = { id: string; content: string; createdAt: string };
+type AcademyLesson = { id:string; title:string; body:string; task:string };
+type AcademyCourse = { id:string; title:string; level:string; summary:string; lessons:AcademyLesson[] };
+const academyCourses: Record<Language, AcademyCourse[]> = {
+ ar:[
+  {id:"web",title:"أساسيات تطوير الويب",level:"مبتدئ",summary:"افهم صفحات الويب وابدأ بأول صفحة.",lessons:[
+   {id:"web-1",title:"ما هو الويب؟",body:"الويب مجموعة صفحات وتطبيقات تتواصل عبر الإنترنت. المتصفح يعرض الصفحة، والخادم يرسل الملفات والبيانات التي يحتاجها المتصفح.",task:"افتح موقعاً ولاحظ شريط العنوان وحدد اسم النطاق."},
+   {id:"web-2",title:"دور HTML",body:"HTML تنظّم محتوى الصفحة بعناصر مثل العناوين والفقرات والروابط والصور. اجعل ترتيب العناوين منطقياً ليسهل فهم الصفحة.",task:"اكتب صفحة تحتوي على عنوان رئيسي وفقرة ورابط."},
+   {id:"web-3",title:"لماذا CSS؟",body:"CSS تتحكم في شكل العناصر: الألوان والمسافات والخطوط وتوزيع المحتوى. اختبر الصفحة على شاشة هاتف صغيرة.",task:"غيّر لون العنوان وأضف مسافة داخلية حول عنصر."}
+  ]},
+  {id:"ai",title:"فهم الذكاء الاصطناعي",level:"مبتدئ",summary:"تعرف على النماذج والطلبات الجيدة وحدود النتائج.",lessons:[
+   {id:"ai-1",title:"ما هو نموذج الذكاء الاصطناعي؟",body:"النموذج يتعلم أنماطاً من بيانات التدريب وينتج مخرجات بناءً على المدخلات. قد يساعد في الشرح والتلخيص، لكنه قد يخطئ.",task:"اكتب سؤالاً واضحاً في موضوع تعرفه وراجع الإجابة بمصدر موثوق."},
+   {id:"ai-2",title:"كتابة طلب واضح",body:"الطلب الجيد يحدد الهدف والسياق والجمهور وشكل الإجابة والقيود. قسّم المهمة الكبيرة إلى خطوات.",task:"حوّل طلباً عاماً إلى طلب يحدد الهدف والجمهور وطول الإجابة."},
+   {id:"ai-3",title:"التحقق والخصوصية",body:"لا تتعامل مع المخرجات كحقائق مؤكدة. قارن المعلومات بمراجع موثوقة ولا تضع كلمات مرور أو بيانات خاصة في أدوات غير مناسبة.",task:"اختر ادعاءً من إجابة مولدة وابحث عن مصدر مستقل يؤكده."}
+  ]},
+  {id:"digital",title:"المهارات الرقمية",level:"مبتدئ",summary:"تنظيم الملفات والبحث الآمن والتعاون.",lessons:[
+   {id:"digital-1",title:"تنظيم الملفات",body:"استخدم أسماء واضحة ومجلدات حسب المشروع والتاريخ. احتفظ بنسخة احتياطية من الملفات المهمة.",task:"أنشئ مجلداً لمشروعك ومجلدات فرعية للملفات والمراجع والنتائج."},
+   {id:"digital-2",title:"تقييم المصادر",body:"راجع الجهة الناشرة وتاريخ النشر والأدلة. قارن أكثر من مصدر مستقل ولا تعتمد على عنوان مثير وحده.",task:"ابحث عن معلومة وقارن مصدرين من حيث التاريخ والموثوقية."},
+   {id:"digital-3",title:"السلامة الرقمية",body:"استخدم كلمات مرور فريدة وفعّل التحقق بخطوتين متى أمكن وافحص الروابط قبل فتحها.",task:"راجع إعدادات أمان حساب واحد وفعّل وسيلة تحقق إضافية إن توفرت."}
+  ]}
+ ],
+ en:[
+  {id:"web",title:"Web Development Basics",level:"Beginner",summary:"Understand web pages and create your first page.",lessons:[
+   {id:"web-1",title:"What is the web?",body:"The web is a collection of pages and apps communicating over the internet. A browser displays a page while a server provides the files and data it needs.",task:"Open a website and identify its domain in the address bar."},
+   {id:"web-2",title:"The role of HTML",body:"HTML structures content with headings, paragraphs, links, and images. Keep heading order logical and meaningful.",task:"Create a page with a main heading, a paragraph, and a link."},
+   {id:"web-3",title:"Why CSS?",body:"CSS controls colors, spacing, typography, and layout. Test your page on a narrow mobile screen.",task:"Change a heading color and add padding to an element."}
+  ]},
+  {id:"ai",title:"Understanding AI",level:"Beginner",summary:"Learn about models, useful prompts, and limitations.",lessons:[
+   {id:"ai-1",title:"What is an AI model?",body:"A model learns patterns from training data and produces outputs from inputs. It can help explain and summarize, but it can also make mistakes.",task:"Ask a clear question about a topic you know and verify it with a reliable source."},
+   {id:"ai-2",title:"Write a clear prompt",body:"A useful prompt states the goal, context, audience, output format, and constraints. Break large tasks into smaller steps.",task:"Rewrite a vague request to specify its goal, audience, and desired length."},
+   {id:"ai-3",title:"Verification and privacy",body:"Do not treat generated output as confirmed fact. Check reliable references and never enter passwords or confidential data into unsuitable tools.",task:"Choose one generated claim and find an independent source to verify it."}
+  ]},
+  {id:"digital",title:"Digital Skills",level:"Beginner",summary:"Organize files, research safely, and collaborate online.",lessons:[
+   {id:"digital-1",title:"Organizing files",body:"Use clear names and folders by project and date. Keep backups of important files.",task:"Create a project folder with subfolders for files, references, and outputs."},
+   {id:"digital-2",title:"Research quality",body:"Check who published a source, when it was published, and what evidence it provides. Compare independent sources.",task:"Find one fact and compare two sources for date and reliability."},
+   {id:"digital-3",title:"Digital safety",body:"Use unique passwords, enable two-step verification when available, and inspect links before opening them.",task:"Review one account's security settings and enable an extra verification method if available."}
+  ]}
+ ]
+};
 
 const moduleDetails = {
   ar: [
@@ -153,6 +191,29 @@ export default function App() {
   const [creativeAudience, setCreativeAudience] = useState("");
   const [creativeGoal, setCreativeGoal] = useState("");
   const [creativeBrief, setCreativeBrief] = useState("");
+  const [academyCourse, setAcademyCourse] = useState("web");
+  const [academyLesson, setAcademyLesson] = useState("web-1");
+  const [academyCompleted, setAcademyCompleted] = useState<string[]>([]);
+  const [academyStorageReady, setAcademyStorageReady] = useState(true);
+
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem("futron.academy.completed.v1");
+      if (raw) {
+        const parsed: unknown = JSON.parse(raw);
+        if (Array.isArray(parsed)) setAcademyCompleted(parsed.filter((item): item is string => typeof item === "string").slice(0, 100));
+      }
+    } catch { setAcademyStorageReady(false); }
+  }, []);
+
+  const toggleAcademyLesson = (lessonId: string) => {
+    const next = academyCompleted.includes(lessonId) ? academyCompleted.filter(id => id !== lessonId) : [...academyCompleted, lessonId];
+    try {
+      window.localStorage.setItem("futron.academy.completed.v1", JSON.stringify(next));
+      setAcademyCompleted(next);
+      setAcademyStorageReady(true);
+    } catch { setAcademyStorageReady(false); }
+  };
 
   useEffect(() => {
     try {
@@ -354,6 +415,23 @@ export default function App() {
             <span className="module-detail-kicker">{rtl ? "مساحة الوحدة" : "MODULE SPACE"}</span>
             <h2 id="module-detail-title">{t.modules[activeModule][0]}</h2>
             <p className="module-detail-description">{t.modules[activeModule][1]}</p>
+            {activeModule === 3 && (() => {
+              const courses = academyCourses[language];
+              const course = courses.find(item => item.id === academyCourse) ?? courses[0];
+              const lesson = course.lessons.find(item => item.id === academyLesson) ?? course.lessons[0];
+              const total = courses.reduce((sum,item) => sum + item.lessons.length,0);
+              const done = academyCompleted.filter(id => courses.some(item => item.lessons.some(entry => entry.id === id))).length;
+              const courseDone = course.lessons.filter(item => academyCompleted.includes(item.id)).length;
+              return <div className="academy-local-workspace">
+                <div className="ai-local-label">{rtl ? "أكاديمية FUTRON" : "FUTRON ACADEMY"}</div>
+                <p className="academy-intro">{rtl ? "مسارات قصيرة للمبتدئين. افتح الدرس، اقرأ الشرح، ونفّذ المهمة بنفسك." : "Beginner-friendly paths. Open a lesson, read the guide, and complete the task yourself."}</p>
+                <div className="academy-progress-card"><div><b>{rtl ? "تقدمك الكلي" : "Overall progress"}</b><strong>{done}/{total}</strong></div><div className="academy-progress-track"><span style={{width:`${total ? done/total*100 : 0}%`}}/></div><small>{rtl ? "يُحفظ التقدم على هذا الجهاز فقط." : "Progress is saved on this device only."}</small></div>
+                <div className="academy-course-grid">{courses.map(item => {const count=item.lessons.filter(entry=>academyCompleted.includes(entry.id)).length;return <button type="button" key={item.id} className={academyCourse===item.id?"academy-course-card selected":"academy-course-card"} onClick={()=>{setAcademyCourse(item.id);setAcademyLesson(item.lessons[0].id);}}><span className="academy-course-level">{item.level}</span><b>{item.title}</b><small>{item.summary}</small><span className="academy-course-count">{count}/{item.lessons.length} {rtl?"دروس مكتملة":"lessons complete"}</span><span className="academy-course-track"><i style={{width:`${count/item.lessons.length*100}%`}}/></span></button>;})}</div>
+                <div className="academy-lesson-layout"><div className="academy-lesson-list"><b>{rtl?"دروس المسار":"Course lessons"}</b>{course.lessons.map((item,index)=><button type="button" key={item.id} className={academyLesson===item.id?"academy-lesson-link active":"academy-lesson-link"} onClick={()=>setAcademyLesson(item.id)}><span>{String(index+1).padStart(2,"0")}</span><span>{item.title}</span>{academyCompleted.includes(item.id)&&<Check size={15}/>}</button>)}</div>
+                <article className="academy-lesson-content"><span className="academy-lesson-eyebrow">{rtl?"الدرس":"LESSON"} · {String(course.lessons.findIndex(item=>item.id===lesson.id)+1).padStart(2,"0")}</span><h3>{lesson.title}</h3><p>{lesson.body}</p><div className="academy-task"><b>{rtl?"مهمتك العملية":"PRACTICE TASK"}</b><p>{lesson.task}</p></div><button type="button" className={academyCompleted.includes(lesson.id)?"button academy-complete done":"button button-primary academy-complete"} onClick={()=>toggleAcademyLesson(lesson.id)}>{academyCompleted.includes(lesson.id)?(rtl?"إلغاء إكمال الدرس":"Mark as not complete"):(rtl?"علّمت الدرس كمكتمل":"Mark lesson complete")} <Check size={16}/></button>{!academyStorageReady&&<small className="academy-storage-warning">{rtl?"تعذر حفظ التقدم محلياً؛ قد لا يُحفظ التغيير.":"Could not save progress locally; this change may not persist."}</small>}</article></div>
+                <p className="ai-local-disclaimer">{rtl?"المحتوى التمهيدي يعمل دون اتصال بعد تحميل الصفحة. لا يوجد مدرس AI أو شهادات معتمدة حالياً.":"Introductory content works offline after the page loads. No AI tutor or accredited certificates are available yet."}</p>
+              </div>;
+            })()}
             {activeModule === 2 && (
               <div className="creative-local-workspace">
                 <div className="ai-local-label">{rtl ? "استوديو الإبداع المحلي" : "LOCAL CREATIVE STUDIO"}</div>
