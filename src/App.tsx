@@ -79,13 +79,40 @@ const copy = {
 
 const iconMap = [MessageSquare, Code2, WandSparkles, GraduationCap, Store, Workflow];
 const capabilityIcons = [Bot, Search, Mic2, FileText, Layers3, ShieldCheck, Globe2, Boxes];
+type WorkflowKey = "ai" | "build" | "create" | "learn";
+
+const workflowContent = {
+  ar: {
+    eyebrow: "شاهد طريقة العمل",
+    title: "من الفكرة إلى سير عمل واضح",
+    description: "استكشف كيف يمكن أن تتصل أدوات FUTRON داخل مساحة واحدة. هذه نماذج تفاعلية توضيحية وليست خدمات مفعّلة بعد.",
+    tabs: [
+      { id: "ai" as const, label: "الذكاء الاصطناعي", title: "حوّل السؤال إلى خطة", description: "ابدأ بمحادثة، اجمع المعلومات، ثم حوّل النتيجة إلى خطوات قابلة للتنفيذ.", steps: ["اكتب هدفك وسياقه", "نظّم الأفكار والبحث", "حوّل النتيجة إلى مهام"] },
+      { id: "build" as const, label: "بناء التطبيقات", title: "ابنِ مشروعك خطوة بخطوة", description: "انتقل من وصف الفكرة إلى ملفات المشروع ومعاينة الواجهة والاختبارات.", steps: ["حدّد فكرة التطبيق", "أنشئ هيكل المشروع", "راجع المعاينة والاختبارات"] },
+      { id: "create" as const, label: "الإبداع", title: "اجمع أدوات صناعة المحتوى", description: "نظّم الفكرة والمراجع والملفات الإبداعية في مساحة عمل واحدة.", steps: ["حدّد نوع المحتوى", "اجمع المراجع والملفات", "راجع الناتج ونظّمه"] },
+      { id: "learn" as const, label: "التعلّم", title: "تعلّم بالتطبيق لا بالمشاهدة فقط", description: "قسّم هدفك إلى مسار تعلّم ودروس ومشاريع تدريبية.", steps: ["اختر المهارة", "اتبع مساراً تدريجياً", "طبّق ما تعلمته في مشروع"] }
+    ]
+  },
+  en: {
+    eyebrow: "SEE THE WORKFLOW",
+    title: "Move from an idea to a clear workflow",
+    description: "Explore how FUTRON tools could connect in one workspace. These are interactive concepts, not yet-active services.",
+    tabs: [
+      { id: "ai" as const, label: "AI", title: "Turn a question into a plan", description: "Start a conversation, organize information, and turn the outcome into actionable steps.", steps: ["Describe your goal and context", "Organize ideas and research", "Turn the result into tasks"] },
+      { id: "build" as const, label: "Build", title: "Build your project step by step", description: "Move from an idea to project files, an interface preview, and quality checks.", steps: ["Define the app idea", "Create the project structure", "Review the preview and tests"] },
+      { id: "create" as const, label: "Create", title: "Bring creative work together", description: "Keep your brief, references, and creative files organized in one workspace.", steps: ["Choose a content format", "Collect references and files", "Review and organize the result"] },
+      { id: "learn" as const, label: "Learn", title: "Learn by building, not only watching", description: "Turn a learning goal into a guided path, lessons, and practical projects.", steps: ["Choose a skill", "Follow a progressive path", "Apply what you learned in a project"] }
+    ]
+  }
+};
+
 
 export default function App() {
   const [language, setLanguage] = useState<Language>("ar");
   const [theme, setTheme] = useState<Theme>("dark");
   const [menuOpen, setMenuOpen] = useState(false);
   const [prompt, setPrompt] = useState("");
-  const [notice, setNotice] = useState(false);
+  const [notice, setNotice] = useState(false);\n  const [activeWorkflow, setActiveWorkflow] = useState<WorkflowKey>("ai");
   const t = copy[language];
   const rtl = language === "ar";
 
@@ -159,6 +186,40 @@ export default function App() {
                 <div className="card-orb"/>
               </article>;
             })}
+          </div>
+        </section>
+
+
+        <section className="section workflow-showcase" id="experience">
+          <div className="section-heading">
+            <div><div className="section-tag"><span/>{workflowContent[language].eyebrow}</div><h2>{workflowContent[language].title}</h2></div>
+            <p>{workflowContent[language].description}</p>
+          </div>
+          <div className="workflow-layout">
+            <div className="workflow-tabs" role="tablist" aria-label={rtl ? "مسارات العمل" : "Workflow examples"}>
+              {workflowContent[language].tabs.map((item) => (
+                <button key={item.id} type="button" role="tab" aria-selected={activeWorkflow === item.id} className={activeWorkflow === item.id ? "workflow-tab active" : "workflow-tab"} onClick={() => setActiveWorkflow(item.id)}>
+                  <span className="workflow-tab-index">0{workflowContent[language].tabs.findIndex(tab => tab.id === item.id) + 1}</span>
+                  <span>{item.label}</span>
+                  <ArrowUpRight size={15}/>
+                </button>
+              ))}
+            </div>
+            <div className="workflow-preview" role="tabpanel" aria-live="polite">
+              <div className="workflow-preview-bar"><span><i/> FUTRON / WORKFLOW</span><small>{rtl ? "تصور تفاعلي" : "INTERACTIVE CONCEPT"}</small></div>
+              <div className="workflow-preview-body">
+                <div className="workflow-preview-icon">{activeWorkflow === "ai" ? <Sparkles/> : activeWorkflow === "build" ? <Code2/> : activeWorkflow === "create" ? <WandSparkles/> : <GraduationCap/>}</div>
+                <div className="workflow-preview-copy">
+                  <span className="workflow-kicker">{rtl ? "مسار مقترح" : "SUGGESTED FLOW"}</span>
+                  <h3>{workflowContent[language].tabs.find(item => item.id === activeWorkflow)?.title}</h3>
+                  <p>{workflowContent[language].tabs.find(item => item.id === activeWorkflow)?.description}</p>
+                </div>
+                <ol>
+                  {workflowContent[language].tabs.find(item => item.id === activeWorkflow)?.steps.map((step, index) => <li key={step}><span>{String(index + 1).padStart(2, "0")}</span>{step}<Check size={15}/></li>)}
+                </ol>
+              </div>
+              <div className="workflow-preview-foot"><span>{rtl ? "نموذج واجهة — ليس تنفيذاً فعلياً" : "UI concept — not a live execution"}</span><span>FUTRON / 01</span></div>
+            </div>
           </div>
         </section>
 
