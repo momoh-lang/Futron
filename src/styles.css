@@ -388,3 +388,12 @@ footer{max-width:1320px}
  .module-card,.button,.workflow-tab{transition:none}
  .module-card:hover,.button:hover,.workflow-tab:hover{transform:none}
 }
+
+
+/* Functional preview controls */
+.suggestion-row button{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--muted);font:inherit;font-size:10px;cursor:pointer;transition:border-color .18s,background .18s,color .18s}
+.suggestion-row button:hover{border-color:#8295f277;background:#8295f20d;color:var(--text)}
+.suggestion-row button:focus-visible,.prompt-box button:focus-visible,.draft-actions button:focus-visible,.saved-draft:focus-visible{outline:2px solid #91a4ff;outline-offset:3px}
+.price-button{font-family:inherit;cursor:pointer}
+.price-button:hover{filter:brightness(1.08)}
+@media(max-width:680px){.suggestion-row{display:flex;flex-wrap:wrap;gap:7px}.suggestion-row button{min-height:38px}}
