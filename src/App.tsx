@@ -87,6 +87,25 @@ const capabilityIcons = [Bot, Search, Mic2, FileText, Layers3, ShieldCheck, Glob
 type WorkflowKey = "ai" | "build" | "create" | "learn";
 type WorkspaceDraft = { id: string; content: string; createdAt: string };
 
+const moduleDetails = {
+  ar: [
+    ["محادثات ذكية", "مساعدون متخصصون", "تنظيم الأفكار والمهام"],
+    ["إنشاء المشاريع", "محرر وملفات الكود", "معاينة واختبارات"],
+    ["إنشاء الصور والمحتوى", "إدارة المراجع والملفات", "مراجعة الأعمال الإبداعية"],
+    ["مسارات تعليمية", "دروس تطبيقية", "مشاريع للتدريب"],
+    ["اكتشاف الأدوات والقوالب", "صفحات للمبدعين", "تقييمات ومعلومات المنتجات"],
+    ["تصميم تدفقات العمل", "ربط خطوات متعددة", "مراجعة وموافقة قبل التنفيذ"]
+  ],
+  en: [
+    ["AI conversations", "Specialized assistants", "Organize ideas and tasks"],
+    ["Project creation", "Code editor and files", "Preview and testing"],
+    ["Image and content creation", "Reference and asset management", "Creative review"],
+    ["Guided learning paths", "Practical lessons", "Hands-on projects"],
+    ["Discover tools and templates", "Creator pages", "Product details and reviews"],
+    ["Design workflows", "Connect multiple steps", "Review and approve before execution"]
+  ]
+};
+
 const workflowContent = {
   ar: {
     eyebrow: "شاهد طريقة العمل",
@@ -123,6 +142,7 @@ export default function App() {
   const [draftStatus, setDraftStatus] = useState("");
   const [activeWorkflow, setActiveWorkflow] = useState<WorkflowKey>("ai");
   const [authOpen, setAuthOpen] = useState(false);
+  const [activeModule, setActiveModule] = useState<number | null>(null);
   useEffect(() => {
     try {
       const raw = window.localStorage.getItem("futron.workspace.drafts.v1");
@@ -246,10 +266,10 @@ export default function App() {
           <div className="module-grid">
             {t.modules.map((item, index) => {
               const Icon = iconMap[index];
-              return <article id={`module-${index + 1}`} className={`module-card module-${index + 1}`} key={item[3]}>
+              return <article id={`module-${index + 1}`} className={`module-card module-${index + 1}`} key={item[3]} role="button" tabIndex={0} aria-haspopup="dialog" onClick={() => setActiveModule(index)} onKeyDown={event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setActiveModule(index); } }}>
                 <div className="module-top"><span className="module-icon"><Icon size={21}/></span><span className="module-number">0{index + 1}</span></div>
                 <h3>{item[0]}</h3><p>{item[1]}</p>
-                <a href="#workspace" className="text-link">{item[2]} <ArrowLeft size={15}/></a>
+                <button type="button" className="text-link" onClick={() => setActiveModule(index)}>{item[2]} <ArrowLeft size={15}/></button>
                 <div className="card-orb"/>
               </article>;
             })}
@@ -312,6 +332,26 @@ export default function App() {
         <section className="pricing-section" id="pricing"><div className="pricing-glow"/><div className="section-tag"><span/>{rtl ? "ابدأ رحلتك" : "START YOUR JOURNEY"}</div><h2>{t.ctaTitle}</h2><p>{t.ctaDesc}</p><div className="price-card"><div><span className="free-pill">{t.free}</span><h3>FUTRON <span>STARTER</span></h3><div className="price-value">$0 <small>/ {rtl ? "دائماً" : "forever"}</small></div></div><ul>{t.featureList.map(x => <li key={x}><Check size={15}/>{x}</li>)}</ul><button type="button" onClick={() => setAuthOpen(true)} className="button button-primary price-button">{t.plan}<ArrowUpRight size={17}/></button><small className="coming-note">{t.soon}: {rtl ? "باقي الخدمات" : "More capabilities"}</small></div></section>
       </main>
 
+      {activeModule !== null && (
+        <div className="module-detail-overlay" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setActiveModule(null); }}>
+          <section className="module-detail-panel" role="dialog" aria-modal="true" aria-labelledby="module-detail-title" dir={rtl ? "rtl" : "ltr"}>
+            <div className="module-detail-top">
+              <span className="module-detail-brand"><Command size={17}/> FUTRON / MODULE 0{activeModule + 1}</span>
+              <button type="button" className="module-detail-close" onClick={() => setActiveModule(null)} aria-label={rtl ? "إغلاق" : "Close"}><X size={19}/></button>
+            </div>
+            <div className="module-detail-icon">{(() => { const DetailIcon = iconMap[activeModule]; return <DetailIcon size={27}/>; })()}</div>
+            <span className="module-detail-kicker">{rtl ? "مساحة الوحدة" : "MODULE SPACE"}</span>
+            <h2 id="module-detail-title">{t.modules[activeModule][0]}</h2>
+            <p className="module-detail-description">{t.modules[activeModule][1]}</p>
+            <div className="module-detail-status"><span className="module-status-dot"/>{rtl ? "واجهة الوحدة قيد التطوير" : "Module interface in development"}</div>
+            <div className="module-detail-features">
+              {moduleDetails[language][activeModule].map((feature, index) => <div className="module-detail-feature" key={feature}><span>0{index + 1}</span><b>{feature}</b><Check size={16}/></div>)}
+            </div>
+            <p className="module-detail-note">{rtl ? "فتح الوحدة يتم مباشرة الآن. الوظائف المتصلة بالذكاء الاصطناعي أو الخدمات الخارجية ستظهر هنا بعد ربطها واختبارها." : "The module opens directly here. AI-powered and external services will appear once they are connected and tested."}</p>
+            <button type="button" className="button button-primary module-detail-back" onClick={() => setActiveModule(null)}>{rtl ? "العودة إلى المنصة" : "Back to platform"} <ArrowLeft size={16}/></button>
+          </section>
+        </div>
+      )}
       <footer id="about"><a className="brand" href="#home"><span className="brand-mark"><Command size={19}/></span><span className="brand-name">FUTRON<span className="brand-dot">.</span></span></a><span className="footer-motto">{t.footer}</span><span className="footer-note">{t.footerNote}</span><span className="copyright">© 2026 FUTRON</span></footer>
       {authOpen && <LoginPage language={language} onClose={() => setAuthOpen(false)} />}
     </div>
