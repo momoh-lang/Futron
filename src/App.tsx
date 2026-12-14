@@ -148,6 +148,11 @@ export default function App() {
   const [projectName, setProjectName] = useState("");
   const [projectIdea, setProjectIdea] = useState("");
   const [projectPlan, setProjectPlan] = useState("");
+  const [creativeTitle, setCreativeTitle] = useState("");
+  const [creativeFormat, setCreativeFormat] = useState("social");
+  const [creativeAudience, setCreativeAudience] = useState("");
+  const [creativeGoal, setCreativeGoal] = useState("");
+  const [creativeBrief, setCreativeBrief] = useState("");
 
   useEffect(() => {
     try {
@@ -349,6 +354,54 @@ export default function App() {
             <span className="module-detail-kicker">{rtl ? "مساحة الوحدة" : "MODULE SPACE"}</span>
             <h2 id="module-detail-title">{t.modules[activeModule][0]}</h2>
             <p className="module-detail-description">{t.modules[activeModule][1]}</p>
+            {activeModule === 2 && (
+              <div className="creative-local-workspace">
+                <div className="ai-local-label">{rtl ? "استوديو الإبداع المحلي" : "LOCAL CREATIVE STUDIO"}</div>
+                <p className="creative-intro">{rtl ? "جهّز موجزاً إبداعياً منظماً قبل البدء في التصميم أو كتابة المحتوى." : "Prepare a clear creative brief before designing or producing content."}</p>
+                <label htmlFor="futron-creative-title">{rtl ? "عنوان الفكرة" : "Idea title"}</label>
+                <input id="futron-creative-title" value={creativeTitle} onChange={event => { setCreativeTitle(event.target.value); setCreativeBrief(""); }} maxLength={90} placeholder={rtl ? "مثال: حملة إطلاق منتج جديد" : "Example: New product launch campaign"}/>
+                <label htmlFor="futron-creative-format">{rtl ? "نوع المحتوى" : "Content format"}</label>
+                <select id="futron-creative-format" value={creativeFormat} onChange={event => { setCreativeFormat(event.target.value); setCreativeBrief(""); }}>
+                  <option value="social">{rtl ? "منشور وسائل التواصل" : "Social media post"}</option>
+                  <option value="video">{rtl ? "فيديو قصير" : "Short video"}</option>
+                  <option value="article">{rtl ? "مقال أو مدونة" : "Article or blog"}</option>
+                  <option value="brand">{rtl ? "هوية أو حملة علامة تجارية" : "Brand identity or campaign"}</option>
+                </select>
+                <label htmlFor="futron-creative-audience">{rtl ? "الجمهور المستهدف" : "Target audience"}</label>
+                <input id="futron-creative-audience" value={creativeAudience} onChange={event => { setCreativeAudience(event.target.value); setCreativeBrief(""); }} maxLength={140} placeholder={rtl ? "من تريد الوصول إليه؟" : "Who do you want to reach?"}/>
+                <label htmlFor="futron-creative-goal">{rtl ? "الهدف والرسالة الأساسية" : "Goal and key message"}</label>
+                <textarea id="futron-creative-goal" value={creativeGoal} onChange={event => { setCreativeGoal(event.target.value); setCreativeBrief(""); }} rows={4} maxLength={1000} placeholder={rtl ? "ما الذي تريد أن يفهمه أو يفعله الجمهور؟" : "What should the audience understand or do?"}/>
+                <button type="button" className="button button-primary ai-local-submit" disabled={!creativeTitle.trim() || !creativeAudience.trim() || !creativeGoal.trim()} onClick={() => {
+                  const formats: Record<string, {ar:string;en:string}> = {
+                    social: {ar:"منشور وسائل التواصل",en:"Social media post"},
+                    video: {ar:"فيديو قصير",en:"Short video"},
+                    article: {ar:"مقال أو مدونة",en:"Article or blog"},
+                    brand: {ar:"هوية أو حملة علامة تجارية",en:"Brand identity or campaign"}
+                  };
+                  const format = formats[creativeFormat] ?? formats.social;
+                  const brief = rtl
+                    ? `# ${creativeTitle.trim()}\n\n- نوع المحتوى: ${format.ar}\n- الجمهور: ${creativeAudience.trim()}\n- الهدف والرسالة: ${creativeGoal.trim()}\n\n## هيكل العمل المقترح\n1. تحديد الفكرة الرئيسية والنبرة المناسبة.\n2. جمع المراجع والأصول والتأكد من حقوق استخدامها.\n3. إعداد مسودة أولى ومراجعة وضوح الرسالة.\n4. تحسين النسخة وتجهيز المقاسات أو التنسيق المطلوب.\n5. مراجعة الجودة وإتاحة المحتوى قبل النشر.\n\n## قائمة مراجعة\n- [ ] الرسالة واضحة ومناسبة للجمهور.\n- [ ] المراجع والمواد مسموح باستخدامها.\n- [ ] تمت مراجعة النص والهوية البصرية.\n- [ ] النسخة النهائية جاهزة للمراجعة البشرية.\n\nملاحظة: تم إنشاء هذا الموجز محلياً؛ لم يتم توليد صور أو فيديو أو الاتصال بخدمة خارجية.`
+                    : `# ${creativeTitle.trim()}\n\n- Format: ${format.en}\n- Audience: ${creativeAudience.trim()}\n- Goal and key message: ${creativeGoal.trim()}\n\n## Suggested production workflow\n1. Define the core idea and appropriate tone.\n2. Collect references and assets; verify usage rights.\n3. Prepare a first draft and review message clarity.\n4. Refine the content and prepare required dimensions or formatting.\n5. Run a quality review and submit for human approval.\n\n## Review checklist\n- [ ] The message is clear and audience-appropriate.\n- [ ] References and assets are cleared for use.\n- [ ] Copy and visual identity have been reviewed.\n- [ ] The final version is ready for human review.\n\nNote: This brief was created locally; no images or video were generated and no external service was contacted.`;
+                  setCreativeBrief(brief);
+                }}>{rtl ? "إنشاء موجز المحتوى" : "Create content brief"} <ArrowUpRight size={16}/></button>
+                {creativeBrief && <div className="creative-brief-result" role="status">
+                  <b>{rtl ? "موجزك الإبداعي" : "Your creative brief"}</b>
+                  <pre>{creativeBrief}</pre>
+                  <button type="button" className="build-download" onClick={() => {
+                    const blob = new Blob([creativeBrief], {type:"text/markdown;charset=utf-8"});
+                    const url = URL.createObjectURL(blob);
+                    const link = document.createElement("a");
+                    link.href = url;
+                    link.download = "futron-creative-brief.md";
+                    document.body.appendChild(link);
+                    link.click();
+                    link.remove();
+                    URL.revokeObjectURL(url);
+                  }}>{rtl ? "تحميل الموجز كملف Markdown" : "Download brief as Markdown"} <FileText size={15}/></button>
+                </div>}
+                <p className="ai-local-disclaimer">{rtl ? "أداة تنظيم محلية مجانية. لا تنشئ صوراً أو فيديو ولا تستخدم نموذج AI حالياً." : "A free local planning tool. It does not create images or videos or use an AI model yet."}</p>
+              </div>
+            )}
             {activeModule === 1 && (
               <div className="build-local-workspace">
                 <div className="ai-local-label">{rtl ? "استوديو تطوير محلي" : "LOCAL DEVELOPMENT STUDIO"}</div>
