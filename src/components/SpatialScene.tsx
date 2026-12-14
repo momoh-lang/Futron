@@ -22,7 +22,7 @@ float scene(vec3 p){
  vec3 q=p;
  q.xz=mat2(cos(time*.16),-sin(time*.16),sin(time*.16),cos(time*.16))*q.xz;
  float d=sphere(q, .76);
- float n=noise(q*5.2+time*.22)*.075+noise(q*11.-time*.15)*.025;
+ float n=noise(q*4.2+time*.16)*.032+noise(q*8.-time*.12)*.012;
  return d+n;
 }
 vec3 normalAt(vec3 p){ vec2 e=vec2(.002,0.); return normalize(vec3(scene(p+e.xyy)-scene(p-e.xyy),scene(p+e.yxy)-scene(p-e.yxy),scene(p+e.yyx)-scene(p-e.yyx))); }
@@ -32,7 +32,7 @@ void main(){
  vec3 ro=vec3(0.,0.,3.45), rd=normalize(vec3(uv-m,-1.8));
  float t=0.; float hit=0.;
  for(int i=0;i<90;i++){ vec3 p=ro+rd*t; float d=scene(p); if(d<.003){hit=1.;break;} t+=d*.72; if(t>7.)break; }
- vec3 col=vec3(.018,.025,.065);
+ vec3 col=vec3(0.);
  float glow=exp(-length(uv)*2.5);
  col+=vec3(.10,.10,.38)*glow*.45;
  if(hit>.5){
@@ -60,7 +60,7 @@ void main(){
   col+=star*vec3(.48,.66,1.);
  }
  col*=1.-smoothstep(.55,1.1,length(uv))*.45;
- gl_FragColor=vec4(col,1.);
+ float alpha=clamp(max(max(col.r,col.g),col.b)*1.35,0.,1.);\n gl_FragColor=vec4(col,alpha);
 }
 `;
 
