@@ -577,3 +577,182 @@ footer{max-width:1320px}
 .workspace-task>input{width:16px;height:16px;accent-color:#8e78ff;flex:0 0 auto}.workspace-task>span{flex:1;min-width:0;font-size:10px;overflow-wrap:anywhere}.workspace-task>span.done{text-decoration:line-through;opacity:.55}.workspace-task>button{flex-basis:30px;height:30px;color:var(--muted)}
 .project-workspace>small{color:var(--muted);font-size:10px}
 @media(max-width:600px){.project-workspace{padding:13px}.workspace-project-summary{align-items:flex-start;flex-direction:column;gap:5px}}
+
+
+/* FUTRON visual direction: editorial software, not a generated AI template */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+.app{
+  --bg:#111416;
+  --surface:#191e20;
+  --surface2:#202729;
+  --text:#edf0eb;
+  --muted:#9ba5a1;
+  --line:rgba(220,230,222,.13);
+  --accent:#a8c6a0;
+  --blue:#7eaaa2;
+  --card:#171c1e;
+  background:var(--bg);
+  color:var(--text);
+  font-family:"IBM Plex Sans Arabic","Manrope",sans-serif;
+}
+.app.light{
+  --bg:#f2f1eb;
+  --surface:#fffefa;
+  --surface2:#e9e9e1;
+  --text:#202725;
+  --muted:#68736d;
+  --line:rgba(32,45,39,.15);
+  --accent:#426c5c;
+  --blue:#477f80;
+  --card:#fffefa;
+}
+.app:before,.app:after,.ambient,.interactive-backdrop{display:none!important}
+.topbar{max-width:1360px;height:76px;border-bottom:1px solid var(--line);backdrop-filter:none;padding-inline:clamp(18px,4vw,54px)}
+.brand-mark{width:34px;height:34px;border-radius:4px;background:#a8c6a0;color:#17201b;box-shadow:none}
+.brand-dot{color:var(--accent)}
+.brand-name{font-family:"Manrope",sans-serif;font-size:22px;letter-spacing:-1px}
+.nav-links{gap:clamp(16px,2.6vw,34px);font-size:12px}
+.nav-links a:after{display:none}
+.nav-links a:hover{color:var(--accent)}
+.top-actions .icon-btn,.top-actions .lang-btn{border-radius:4px;background:transparent}
+.button{border-radius:4px;box-shadow:none;transition:background .18s,border-color .18s,color .18s}
+.button:hover{transform:none;box-shadow:none}
+.button-primary,.price-button{background:var(--accent);color:#17201b;box-shadow:none}
+.button-primary:hover,.price-button:hover{background:#bdd5b6;filter:none}
+.button-ghost{background:transparent;border:1px solid var(--line);border-radius:4px}
+.hero{max-width:1360px;min-height:620px;padding:88px clamp(18px,4vw,54px) 55px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(24px,5vw,78px)}
+.eyebrow{border:0;border-radius:2px;background:rgba(168,198,160,.1);color:var(--accent);padding:7px 9px;font-family:"Manrope","IBM Plex Sans Arabic",sans-serif}
+.eyebrow-pulse{width:5px;height:5px;background:var(--accent);box-shadow:none}
+.hero h1{font-family:"Manrope","IBM Plex Sans Arabic",sans-serif;font-size:clamp(46px,6vw,78px);font-weight:700;letter-spacing:-2.6px;line-height:1.15;text-shadow:none}
+.rtl .hero h1{font-family:"IBM Plex Sans Arabic","Manrope",sans-serif;letter-spacing:0;line-height:1.4}
+.gradient-text{background:none;color:var(--accent);-webkit-text-fill-color:var(--accent)}
+.hero-subtitle{max-width:510px;font-size:14px;line-height:2;color:var(--muted)}
+.hero-proof{margin-top:38px;font-size:11px}
+.proof-line{width:28px;background:var(--accent)}
+.hero-art.ecosystem-visual{height:420px;max-width:600px;width:100%;margin-inline:auto;overflow:hidden;perspective:none;background:transparent;animation:none}
+.visual-heading{top:0!important;left:0;right:auto;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:var(--muted);font:600 9px "Manrope",sans-serif;letter-spacing:1.5px}
+.visual-heading small{display:none}
+.visual-live{background:var(--accent);box-shadow:none}
+.ecosystem-map{height:340px;width:100%;transform:none!important;transform-style:flat}
+.ecosystem-map:before,.ecosystem-map:after{border:1px solid var(--line);box-shadow:none;transform:translate(-50%,-50%)!important}
+.ecosystem-map:before{width:70%;height:58%}
+.ecosystem-map:after{width:92%;height:78%}
+.ecosystem-lines i{background:var(--line);filter:none;animation:none!important}
+.ecosystem-core{width:116px;height:116px;border-radius:4px;transform:translate(-50%,-50%)!important;animation:none;box-shadow:none;border:1px solid var(--line);background:var(--surface)}
+.ecosystem-core:before{display:none}
+.core-mark{width:38px;height:38px;border-radius:3px;background:var(--accent);border:0;color:#17201b;box-shadow:none}
+.ecosystem-core>b{font:700 13px "Manrope",sans-serif;letter-spacing:1px}
+.ecosystem-core>small{color:var(--muted);letter-spacing:1px}
+.ecosystem-node{width:126px;min-height:94px;padding:11px;border-radius:4px;border:1px solid var(--line);background:var(--surface);box-shadow:none;backdrop-filter:none;transform:none!important;transition:border-color .18s,background .18s}
+.ecosystem-node:hover{transform:translateY(-2px)!important;border-color:var(--accent);background:var(--surface2);box-shadow:none}
+.ecosystem-node:after{display:none}
+.ecosystem-node>span{width:29px;height:29px;border-radius:3px;background:var(--surface2);border:0;color:var(--accent)}
+.ecosystem-node>b{font:700 9px "Manrope",sans-serif;letter-spacing:.7px}
+.ecosystem-node>small{color:var(--muted);font-size:8px}
+.node-ai{left:50%;top:-2px;transform:translateX(-50%)!important}
+.node-learn{left:50%;bottom:-2px;transform:translateX(-50%)!important}
+.node-ai:hover,.node-learn:hover{transform:translateX(-50%) translateY(-2px)!important}
+.node-build{right:0;top:22%}.node-create{right:0;bottom:5%}.node-market{left:0;bottom:5%}.node-flow{left:0;top:22%}
+.art-caption{color:var(--muted);font:9px "Manrope",sans-serif;letter-spacing:1px}
+.hero-stats{border-color:var(--line)}
+.hero-stats>div{border-color:var(--line)}
+.hero-stats strong{font-family:"Manrope",sans-serif;color:var(--accent)}
+.section{max-width:1360px;padding:84px clamp(18px,4vw,54px)}
+.section-tag{color:var(--accent);font-family:"Manrope","IBM Plex Sans Arabic",sans-serif}
+.section-tag span{background:var(--accent);box-shadow:none}
+.section-heading h2,.workspace-copy h2{font-family:"Manrope","IBM Plex Sans Arabic",sans-serif;font-weight:700;letter-spacing:-1px}
+.rtl .section-heading h2,.rtl .workspace-copy h2{font-family:"IBM Plex Sans Arabic","Manrope",sans-serif;letter-spacing:0}
+.module-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.module-card,.module-card:nth-child(n){grid-column:auto;min-height:210px;padding:24px;border:0;border-radius:0;background:var(--bg);box-shadow:none;animation:none}
+.module-card:hover{transform:none;border-color:transparent;background:var(--surface)}
+.module-card:after,.module-card .card-orb{display:none}
+.module-icon{width:38px;height:38px;border-radius:3px;background:var(--surface2);border:0;color:var(--accent);transition:none}
+.module-card:hover .module-icon{transform:none;box-shadow:none}
+.module-number{color:var(--muted);letter-spacing:1px}
+.module-card h3{font-size:15px;margin:22px 0 9px}
+.module-card p{font-size:12px;line-height:1.9}
+.module-card .text-link{color:var(--accent)}
+.workflow-showcase{padding-block:76px}
+.workflow-tab,.workflow-preview{border-radius:4px;box-shadow:none}
+.workflow-tab{background:var(--surface)}
+.workflow-tab.active{background:var(--surface2);border-color:var(--accent);box-shadow:inset 3px 0 var(--accent)}
+.rtl .workflow-tab.active{box-shadow:inset -3px 0 var(--accent)}
+.workflow-preview,.light .workflow-preview{background:var(--surface);border:1px solid var(--line);color:var(--text)}
+.workflow-preview-bar,.workflow-preview-foot{border-color:var(--line);color:var(--muted)}
+.workflow-preview-bar i{background:var(--accent);box-shadow:none}
+.workflow-preview-icon{border-radius:3px;background:var(--surface2);border:0;color:var(--accent);box-shadow:none}
+.workflow-kicker{color:var(--accent)}
+.workflow-preview-copy p{color:var(--muted)}
+.workflow-preview-body li{border-radius:3px;border-color:var(--line);background:var(--surface2);color:var(--text)}
+.workflow-preview-body li>span{color:var(--accent)}
+.workspace-section{max-width:1280px;border-radius:4px;background:var(--surface);border-color:var(--line);box-shadow:none}
+.light .workspace-section{background:var(--surface)}
+.workspace-window{border-radius:4px;box-shadow:none}
+.capability-grid{border-radius:4px}
+.capability-item>span{border-radius:3px;background:var(--surface2);color:var(--accent)}
+.capability-item svg,.workspace-copy li svg,.price-card li svg{color:var(--accent)}
+.pricing-section{max-width:1280px;border-radius:4px;background:var(--surface);border-color:var(--line)}
+.pricing-glow{display:none}
+.price-card{border-radius:4px;background:var(--bg);border-color:var(--line);box-shadow:none}
+.free-pill{border-radius:2px;background:rgba(168,198,160,.12);color:var(--accent)}
+.price-value{font-family:"Manrope",sans-serif}
+footer{max-width:1360px;border-color:var(--line)}
+.module-detail-overlay{background:rgba(5,9,10,.78);backdrop-filter:blur(5px)}
+.module-detail-panel,.light .module-detail-panel{border-radius:4px;border:1px solid var(--line);background:var(--surface);box-shadow:0 24px 70px #0005;color:var(--text)}
+.module-detail-brand,.module-detail-kicker,.module-detail-feature span{color:var(--accent)}
+.module-detail-icon{border-radius:3px;background:var(--surface2);border-color:var(--line);color:var(--accent)}
+.module-detail-status{border-radius:3px;background:rgba(168,198,160,.08);border-color:rgba(168,198,160,.22);color:var(--accent)}
+.module-status-dot{background:var(--accent);box-shadow:none}
+.ai-local-workspace,.build-local-workspace,.creative-local-workspace,.academy-local-workspace,.automation-local-workspace,.project-workspace{border:1px solid var(--line);border-radius:4px;background:var(--surface);box-shadow:none}
+.ai-local-label,.academy-course-level,.academy-lesson-eyebrow,.academy-task>b{color:var(--accent)}
+.ai-local-workspace textarea,.build-local-workspace input,.build-local-workspace textarea,.creative-local-workspace input,.creative-local-workspace textarea,.creative-local-workspace select,.project-workspace>select,.project-workspace>textarea,.workspace-task-entry input,.automation-local-workspace>input,.automation-local-workspace>select{border-radius:3px;background:var(--bg);border-color:var(--line);font-family:"IBM Plex Sans Arabic","Manrope",sans-serif}
+.ai-local-workspace textarea:focus,.build-local-workspace input:focus,.build-local-workspace textarea:focus,.creative-local-workspace input:focus,.creative-local-workspace textarea:focus,.creative-local-workspace select:focus{border-color:var(--accent);box-shadow:0 0 0 2px rgba(168,198,160,.12)}
+.ai-local-result,.build-plan-result,.creative-brief-result{border:1px solid var(--line);border-radius:3px;background:var(--surface2)}
+.ai-local-result b,.build-plan-result>b,.creative-brief-result>b{color:var(--accent)}
+.build-download,.draft-actions button,.saved-draft-delete{border-radius:3px;background:var(--surface2);border-color:var(--line);color:var(--text)}
+.academy-progress-track span,.academy-course-track i,.workspace-progress i{background:var(--accent)}
+.academy-course-card,.academy-lesson-list,.academy-lesson-content,.marketplace-item,.automation-step-option,.automation-saved-item,.workspace-project-summary,.workspace-task{border-radius:3px;background:var(--surface);border-color:var(--line)}
+.academy-course-card.selected,.academy-lesson-link.active,.marketplace-filters button.active{border-color:var(--accent);box-shadow:none;background:var(--surface2)}
+.academy-course-card.selected{outline:1px solid var(--accent)}
+.academy-task{border-radius:3px;background:var(--surface2);border-inline-start-color:var(--accent)}
+.academy-complete.done,.automation-approval,.automation-status{border-radius:3px;border-color:var(--line);background:var(--surface2);color:var(--accent)}
+.marketplace-item-icon{border-radius:3px;background:var(--surface2);color:var(--accent)}
+.marketplace-filters button,.marketplace-save{border-radius:3px;background:var(--surface);border-color:var(--line)}
+.marketplace-filters button.active,.marketplace-save.saved{color:var(--accent);border-color:var(--accent);background:var(--surface2)}
+.workspace-task-entry button,.workspace-task>button{border-radius:3px}
+.auth-card{border-radius:4px;background:var(--surface);border-color:var(--line);box-shadow:0 24px 70px #0005}
+.auth-kicker,.auth-brand b span,.auth-text-button,.auth-switch button{color:var(--accent)}
+.auth-submit{border-radius:3px;background:var(--accent);border-color:var(--accent);box-shadow:none;color:#17201b}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr 1fr;column-gap:20px}
+  .module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:680px){
+  .topbar{height:68px;padding-inline:16px}
+  .hero{display:flex;flex-direction:column;align-items:stretch;padding:48px 18px 34px;gap:0}
+  .hero h1{font-size:clamp(42px,11vw,58px);letter-spacing:-1px}
+  .rtl .hero h1{letter-spacing:0}
+  .hero-art.ecosystem-visual{height:340px;max-width:440px;margin:22px auto 0;transform:none;overflow:hidden}
+  .ecosystem-map{height:290px;width:100%}
+  .ecosystem-node{width:105px;min-height:82px;padding:9px}
+  .ecosystem-core{width:98px;height:98px}
+  .core-mark{width:33px;height:33px}
+  .node-ai,.node-learn{transform:translateX(-50%)!important}
+  .node-ai:hover,.node-learn:hover{transform:translateX(-50%)!important}
+  .module-grid{grid-template-columns:1fr;gap:1px}
+  .module-card,.module-card:nth-child(n){min-height:unset;padding:19px}
+  .module-card:nth-child(1),.module-card:nth-child(4){min-height:unset}
+  .workspace-section{margin:18px 12px 28px;padding:25px 17px;gap:22px}
+  .section{padding:62px 17px}
+  .section-heading{align-items:start;flex-direction:column;gap:12px}
+  .pricing-section{margin-inline:12px;padding:50px 17px}
+  .workflow-layout{grid-template-columns:1fr}
+  .workflow-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .workflow-preview-body ol{grid-template-columns:1fr}
+  footer{padding:22px 17px}
+}
+@media(prefers-reduced-motion:reduce){
+  .ecosystem-visual,.ecosystem-node,.module-card,.button,.workflow-tab{animation:none!important;transition:none!important}
+  .ecosystem-node:hover,.module-card:hover,.button:hover,.workflow-tab:hover{transform:none!important}
+}
