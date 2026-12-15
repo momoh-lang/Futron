@@ -405,22 +405,38 @@ export default function App() {
         </a>
         {menuOpen && <button type="button" className="sidebar-backdrop" aria-label={rtl ? "إغلاق القائمة" : "Close menu"} onClick={() => setMenuOpen(false)} />}
         <nav id="futron-sidebar" aria-label={rtl ? "قائمة المنصة" : "Platform menu"} aria-hidden={!menuOpen} className={`nav-links ${menuOpen ? "open" : ""}`}>
-          <a href="#platform" onClick={() => setMenuOpen(false)}>{t.nav[0]}</a>
-          <a href="#capabilities" onClick={() => setMenuOpen(false)}>{t.nav[1]}</a>
-          <a href="#pricing" onClick={() => setMenuOpen(false)}>{t.nav[2]}</a>
-          <div className="sidebar-heading">{rtl ? "أدوات FUTRON" : "FUTRON TOOLS"}</div>
-          {t.modules.map((item, index) => {
-            const Icon = iconMap[index];
-            return <button key={item[3]} type="button" className="sidebar-module" onClick={() => { setActiveModule(index); setMenuOpen(false); }}>
-              <span className="sidebar-module-icon"><Icon size={17}/></span>
-              <span className="sidebar-module-copy"><b>{item[0]}</b><small>{item[1]}</small></span>
-              <ArrowUpRight size={15}/>
-            </button>;
-          })}
-          <div className="sidebar-divider"/>
-          <a href="#pricing" onClick={() => setMenuOpen(false)}>{rtl ? "الخطط والأسعار" : "Plans & pricing"}</a>
-          <a href="#about" onClick={() => setMenuOpen(false)}>{rtl ? "عن FUTRON" : "About FUTRON"}</a>
-          <button className="nav-auth" type="button" onClick={() => { setMenuOpen(false); setAuthOpen(true); }}>{t.signIn}<ArrowUpRight size={15}/></button>
+          <div className="drawer-head">
+            <div className="drawer-brand">
+              <span className="drawer-brand-mark"><Command size={19}/></span>
+              <span><b>FUTRON</b><small>{rtl ? "مساحة أدواتك" : "YOUR DIGITAL SPACE"}</small></span>
+            </div>
+            <button type="button" className="drawer-close" aria-label={rtl ? "إغلاق القائمة" : "Close menu"} onClick={() => setMenuOpen(false)}><X size={19}/></button>
+          </div>
+          <div className="drawer-intro">
+            <span className="drawer-kicker">{rtl ? "استكشف المنصة" : "EXPLORE FUTRON"}</span>
+            <strong>{rtl ? "كل أدواتك. في مكان واحد." : "Everything. In one place."}</strong>
+            <small>{rtl ? "اختر مساحة العمل التي تريد فتحها." : "Choose the workspace you want to open."}</small>
+          </div>
+          <div className="drawer-section-label">{rtl ? "التنقل" : "NAVIGATION"}</div>
+          <a className="drawer-link" href="#platform" onClick={() => setMenuOpen(false)}><Layers3 size={17}/><span>{t.nav[0]}</span><ArrowUpRight size={14}/></a>
+          <a className="drawer-link" href="#capabilities" onClick={() => setMenuOpen(false)}><Boxes size={17}/><span>{t.nav[1]}</span><ArrowUpRight size={14}/></a>
+          <div className="drawer-section-label drawer-tools-label">{rtl ? "مساحات العمل" : "WORKSPACES"}</div>
+          <div className="drawer-modules">
+            {t.modules.map((item, index) => {
+              const Icon = iconMap[index];
+              return <button key={item[3]} type="button" className={`sidebar-module drawer-module drawer-module-${index}`} onClick={() => { setActiveModule(index); setMenuOpen(false); }}>
+                <span className="sidebar-module-icon"><Icon size={18}/></span>
+                <span className="sidebar-module-copy"><b>{item[0]}</b><small>{item[1]}</small></span>
+                <ArrowUpRight size={15}/>
+              </button>;
+            })}
+          </div>
+          <div className="drawer-bottom">
+            <a className="drawer-link" href="#pricing" onClick={() => setMenuOpen(false)}><Globe2 size={17}/><span>{rtl ? "الخطط والأسعار" : "Plans & pricing"}</span><ArrowUpRight size={14}/></a>
+            <a className="drawer-link" href="#about" onClick={() => setMenuOpen(false)}><Sparkles size={17}/><span>{rtl ? "عن FUTRON" : "About FUTRON"}</span><ArrowUpRight size={14}/></a>
+            <button className="nav-auth drawer-auth" type="button" onClick={() => { setMenuOpen(false); setAuthOpen(true); }}>{t.signIn}<ArrowUpRight size={15}/></button>
+            <div className="drawer-footnote"><span className="drawer-live-dot"/>{rtl ? "منصة FUTRON قيد التطوير" : "FUTRON PLATFORM PREVIEW"}</div>
+          </div>
         </nav>
         <div className="top-actions">
           <button className="icon-btn" aria-label="Toggle theme" onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>{theme === "dark" ? <Sun size={18}/> : <Moon size={18}/>}</button>
