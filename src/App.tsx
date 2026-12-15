@@ -413,27 +413,17 @@ export default function App() {
             <button type="button" className="drawer-close" aria-label={rtl ? "إغلاق القائمة" : "Close menu"} onClick={() => setMenuOpen(false)}><X size={19}/></button>
           </div>
           <div className="drawer-intro">
-            <span className="drawer-kicker">{rtl ? "استكشف المنصة" : "EXPLORE FUTRON"}</span>
-            <strong>{rtl ? "كل أدواتك. في مكان واحد." : "Everything. In one place."}</strong>
-            <small>{rtl ? "اختر مساحة العمل التي تريد فتحها." : "Choose the workspace you want to open."}</small>
+            <span className="drawer-kicker">{rtl ? "تنقّل بسهولة" : "QUICK NAVIGATION"}</span>
+            <strong>{rtl ? "اكتشف FUTRON بطريقتك." : "Explore FUTRON your way."}</strong>
+            <small>{rtl ? "اختر القسم الذي تريد زيارته." : "Choose a section to explore."}</small>
           </div>
-          <div className="drawer-section-label">{rtl ? "التنقل" : "NAVIGATION"}</div>
+          <div className="drawer-section-label">{rtl ? "الأقسام الرئيسية" : "MAIN SECTIONS"}</div>
+          <a className="drawer-link" href="#home" onClick={() => setMenuOpen(false)}><Command size={17}/><span>{rtl ? "الرئيسية" : "Home"}</span><ArrowUpRight size={14}/></a>
           <a className="drawer-link" href="#platform" onClick={() => setMenuOpen(false)}><Layers3 size={17}/><span>{t.nav[0]}</span><ArrowUpRight size={14}/></a>
+          <a className="drawer-link" href="#experience" onClick={() => setMenuOpen(false)}><Sparkles size={17}/><span>{rtl ? "التجربة" : "Experience"}</span><ArrowUpRight size={14}/></a>
           <a className="drawer-link" href="#capabilities" onClick={() => setMenuOpen(false)}><Boxes size={17}/><span>{t.nav[1]}</span><ArrowUpRight size={14}/></a>
-          <div className="drawer-section-label drawer-tools-label">{rtl ? "مساحات العمل" : "WORKSPACES"}</div>
-          <div className="drawer-modules">
-            {t.modules.map((item, index) => {
-              const Icon = iconMap[index];
-              return <button key={item[3]} type="button" className={`sidebar-module drawer-module drawer-module-${index}`} onClick={() => { setActiveModule(index); setMenuOpen(false); }}>
-                <span className="sidebar-module-icon"><Icon size={18}/></span>
-                <span className="sidebar-module-copy"><b>{item[0]}</b><small>{item[1]}</small></span>
-                <ArrowUpRight size={15}/>
-              </button>;
-            })}
-          </div>
+          <a className="drawer-link" href="#pricing" onClick={() => setMenuOpen(false)}><Globe2 size={17}/><span>{rtl ? "الخطط والأسعار" : "Plans & pricing"}</span><ArrowUpRight size={14}/></a>
           <div className="drawer-bottom">
-            <a className="drawer-link" href="#pricing" onClick={() => setMenuOpen(false)}><Globe2 size={17}/><span>{rtl ? "الخطط والأسعار" : "Plans & pricing"}</span><ArrowUpRight size={14}/></a>
-            <a className="drawer-link" href="#about" onClick={() => setMenuOpen(false)}><Sparkles size={17}/><span>{rtl ? "عن FUTRON" : "About FUTRON"}</span><ArrowUpRight size={14}/></a>
             <button className="nav-auth drawer-auth" type="button" onClick={() => { setMenuOpen(false); setAuthOpen(true); }}>{t.signIn}<ArrowUpRight size={15}/></button>
             <div className="drawer-footnote"><span className="drawer-live-dot"/>{rtl ? "منصة FUTRON قيد التطوير" : "FUTRON PLATFORM PREVIEW"}</div>
           </div>
@@ -488,7 +478,7 @@ export default function App() {
 
         <section className="section ecosystem" id="platform">
           <div className="section-heading"><div><div className="section-tag"><span/> {t.sectionTag}</div><h2>{t.sectionTitle}</h2></div><p>{t.sectionDesc}</p></div>
-          <p className="sidebar-hint">{rtl ? "كل أدوات المنصة موجودة في القائمة الجانبية. افتحها واختر الأداة التي تريد استخدامها." : "All platform tools are in the sidebar. Open it and choose the workspace you need."}</p>
+          
         </section>
 
 
