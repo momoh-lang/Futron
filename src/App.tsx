@@ -198,6 +198,46 @@ export default function App() {
   const [marketSearch, setMarketSearch] = useState("");
   const [marketFilter, setMarketFilter] = useState("all");
   const [savedMarketItems, setSavedMarketItems] = useState<string[]>([]);
+  const [automationName, setAutomationName] = useState("");
+  const [automationTrigger, setAutomationTrigger] = useState("manual");
+  const [automationSteps, setAutomationSteps] = useState<string[]>(["collect", "review"]);
+  const [automationApproval, setAutomationApproval] = useState(true);
+  const [automationStatus, setAutomationStatus] = useState("");
+  const [savedAutomations, setSavedAutomations] = useState<Array<{id:string;name:string;trigger:string;steps:string[]}>>([]);
+
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem("futron.automations.saved.v1");
+      if (raw) {
+        const parsed: unknown = JSON.parse(raw);
+        if (Array.isArray(parsed)) setSavedAutomations(parsed.filter((item): item is {id:string;name:string;trigger:string;steps:string[]} =>
+          item && typeof item.id === "string" && typeof item.name === "string" && typeof item.trigger === "string" && Array.isArray(item.steps)
+        ).slice(0, 30));
+      }
+    } catch { /* Saved workflows remain unavailable if browser storage is blocked. */ }
+  }, []);
+
+  const automationStepOptions = [
+    {id:"collect",ar:"جمع المعلومات أو المدخلات",en:"Collect information or inputs"},
+    {id:"process",ar:"تنظيم البيانات وتجهيز النتيجة",en:"Organize data and prepare a result"},
+    {id:"review",ar:"مراجعة النتيجة",en:"Review the result"},
+    {id:"notify",ar:"إعداد إشعار للمستخدم",en:"Prepare a user notification"}
+  ];
+  const saveAutomation = () => {
+    if (!automationName.trim() || automationSteps.length === 0) return;
+    const next = [{id: `flow-${Date.now()}`,name:automationName.trim(),trigger:automationTrigger,steps:automationSteps}, ...savedAutomations].slice(0,30);
+    try {
+      window.localStorage.setItem("futron.automations.saved.v1", JSON.stringify(next));
+      setSavedAutomations(next);
+      setAutomationStatus(rtl ? "تم حفظ التدفق على هذا الجهاز." : "Workflow saved on this device.");
+    } catch {
+      setAutomationStatus(rtl ? "تعذر الحفظ؛ تحقق من مساحة المتصفح." : "Could not save. Check browser storage.");
+    }
+  };
+  const simulateAutomation = () => {
+    if (!automationApproval || automationSteps.length === 0) return;
+    setAutomationStatus(rtl ? "اكتملت المحاكاة محلياً. لم يتم تشغيل أي خدمة أو إرسال بيانات." : "Local simulation complete. No service ran and no data was sent.");
+  };
 
   useEffect(() => {
     try {
@@ -481,6 +521,47 @@ export default function App() {
                   {visibleMarketItems.length===0 && <div className="marketplace-empty">{rtl?"لا توجد عناصر تطابق البحث أو التصفية.":"No listings match this search or filter."}</div>}
                 </div>
                 <p className="ai-local-disclaimer">{rtl?"الكتالوج تجريبي ومحلي. لا توجد عمليات شراء أو مدفوعات أو بائعون حقيقيون، والعناصر المدفوعة مجرد نماذج عرض غير قابلة للشراء.":"This is a local demo catalog. There are no purchases, payments, or real sellers; paid entries are display concepts and cannot be purchased."}</p>
+              </div>
+            )}
+            {activeModule === 5 && (
+              <div className="automation-local-workspace">
+                <div className="ai-local-label">{rtl ? "منشئ تدفقات العمل المحلي" : "LOCAL WORKFLOW BUILDER"}</div>
+                <p className="automation-intro">{rtl ? "صمّم خطوات متتابعة واحفظها على جهازك. هذه نسخة تجريبية لا تتصل بخدمات خارجية." : "Design a sequence of steps and save it on this device. This prototype does not connect to external services."}</p>
+                <label htmlFor="futron-automation-name">{rtl ? "اسم التدفق" : "Workflow name"}</label>
+                <input id="futron-automation-name" value={automationName} maxLength={70} onChange={event => {setAutomationName(event.target.value);setAutomationStatus("");}} placeholder={rtl ? "مثال: تنظيم طلبات العملاء" : "Example: Organize customer requests"}/>
+                <label htmlFor="futron-automation-trigger">{rtl ? "متى يبدأ؟" : "When should it start?"}</label>
+                <select id="futron-automation-trigger" value={automationTrigger} onChange={event => {setAutomationTrigger(event.target.value);setAutomationStatus("");}}>
+                  <option value="manual">{rtl ? "عند الضغط يدوياً" : "When started manually"}</option>
+                  <option value="schedule">{rtl ? "في موعد محدد (تصميم فقط)" : "On a schedule (design only)"}</option>
+                  <option value="event">{rtl ? "عند حدوث حدث (تصميم فقط)" : "When an event occurs (design only)"}</option>
+                </select>
+                <div className="automation-step-heading">{rtl ? "خطوات التدفق" : "Workflow steps"}</div>
+                <div className="automation-step-list">
+                  {automationStepOptions.map((step,index) => (
+                    <label className="automation-step-option" key={step.id}>
+                      <input type="checkbox" checked={automationSteps.includes(step.id)} onChange={event => {
+                        setAutomationSteps(current => event.target.checked ? [...current,step.id] : current.filter(id => id!==step.id));
+                        setAutomationStatus("");
+                      }}/>
+                      <span className="automation-step-number">0{index+1}</span>
+                      <span>{rtl?step.ar:step.en}</span>
+                    </label>
+                  ))}
+                </div>
+                <label className="automation-approval">
+                  <input type="checkbox" checked={automationApproval} onChange={event => {setAutomationApproval(event.target.checked);setAutomationStatus("");}}/>
+                  <span>{rtl ? "أطلب موافقتي قبل أي تنفيذ" : "Require my approval before any execution"}</span>
+                </label>
+                <div className="automation-actions">
+                  <button type="button" className="button button-primary ai-local-submit" disabled={!automationName.trim() || automationSteps.length===0} onClick={saveAutomation}>{rtl?"حفظ التدفق":"Save workflow"} <Check size={15}/></button>
+                  <button type="button" className="build-download" disabled={!automationApproval || automationSteps.length===0} onClick={simulateAutomation}>{rtl?"محاكاة بموافقتي":"Simulate with my approval"} <Play size={14}/></button>
+                </div>
+                {automationStatus && <p className="automation-status" role="status">{automationStatus}</p>}
+                {savedAutomations.length>0 && <div className="automation-saved-list">
+                  <b>{rtl?"تدفقاتك المحفوظة":"Your saved workflows"}</b>
+                  {savedAutomations.map(flow=><div className="automation-saved-item" key={flow.id}><span>{flow.name}</span><small>{flow.steps.length} {rtl?"خطوات":"steps"}</small></div>)}
+                </div>}
+                <p className="ai-local-disclaimer">{rtl?"المحاكاة تعرض حالة محلية فقط. لا توجد جدولة فعلية أو تكاملات أو تشغيل وكلاء أو إرسال رسائل حالياً.":"Simulation only updates local UI state. No real scheduling, integrations, agent execution, or messages are active."}</p>
               </div>
             )}
             {activeModule === 3 && (() => {
