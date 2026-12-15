@@ -412,11 +412,6 @@ export default function App() {
             </div>
             <button type="button" className="drawer-close" aria-label={rtl ? "إغلاق القائمة" : "Close menu"} onClick={() => setMenuOpen(false)}><X size={19}/></button>
           </div>
-          <div className="drawer-intro">
-            <span className="drawer-kicker">{rtl ? "تنقّل بسهولة" : "QUICK NAVIGATION"}</span>
-            <strong>{rtl ? "اكتشف FUTRON بطريقتك." : "Explore FUTRON your way."}</strong>
-            <small>{rtl ? "اختر القسم الذي تريد زيارته." : "Choose a section to explore."}</small>
-          </div>
           <div className="drawer-section-label">{rtl ? "الأقسام الرئيسية" : "MAIN SECTIONS"}</div>
           <a className="drawer-link" href="#home" onClick={() => setMenuOpen(false)}><Command size={17}/><span>{rtl ? "الرئيسية" : "Home"}</span><ArrowUpRight size={14}/></a>
           <a className="drawer-link" href="#platform" onClick={() => setMenuOpen(false)}><Layers3 size={17}/><span>{t.nav[0]}</span><ArrowUpRight size={14}/></a>
