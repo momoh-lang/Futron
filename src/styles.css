@@ -1032,3 +1032,60 @@ footer{max-width:1320px;border-color:var(--line)}
   *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .interactive-backdrop{opacity:.28}
 }
+
+/* FUTRON focused home + unified tool sidebar */
+.menu-toggle{display:grid!important}
+.nav-links{
+ position:fixed!important;z-index:30;top:82px;bottom:0;left:0;width:min(350px,88vw);
+ padding:22px 18px 28px;display:flex!important;flex-direction:column;align-items:stretch;gap:9px;
+ overflow-y:auto;background:color-mix(in srgb,var(--surface) 96%,transparent);
+ border:1px solid var(--line);border-left:0;border-radius:0 18px 18px 0;
+ box-shadow:24px 0 70px rgba(0,0,0,.32);backdrop-filter:blur(18px);
+ transform:translateX(-110%);transition:transform .28s cubic-bezier(.2,.8,.2,1);
+}
+.rtl .nav-links{left:auto;right:0;border-left:1px solid var(--line);border-right:0;border-radius:18px 0 0 18px;transform:translateX(110%)}
+.nav-links.open,.rtl .nav-links.open{transform:translateX(0)}
+.sidebar-heading{padding:4px 9px 12px;color:var(--muted);font:700 10px "Manrope","IBM Plex Sans Arabic",sans-serif;letter-spacing:1.4px}
+.rtl .sidebar-heading{letter-spacing:0}
+.sidebar-module{width:100%;display:flex;align-items:center;gap:11px;padding:11px 10px;border:1px solid transparent;border-radius:11px;background:transparent;color:var(--text);text-align:start;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.sidebar-module:hover{background:var(--surface2);border-color:var(--line);transform:translateX(-2px)}
+.sidebar-module>svg{margin-inline-start:auto;color:var(--muted);flex-shrink:0}
+.sidebar-module-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:rgba(111,139,230,.14);color:var(--accent);flex-shrink:0}
+.sidebar-module-copy{min-width:0;display:grid;gap:4px}
+.sidebar-module-copy b{font-size:12px;font-weight:650}
+.sidebar-module-copy small{font-size:9px;line-height:1.6;color:var(--muted);white-space:normal}
+.sidebar-divider{height:1px;background:var(--line);margin:10px 2px}
+.nav-links>a{padding:10px;border-radius:9px;font-size:11px}
+.nav-links>a:hover{background:var(--surface2)}
+.nav-links .nav-auth{margin-top:8px;justify-content:center;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);color:var(--text)}
+.hero{display:block;max-width:980px;min-height:unset;padding:78px 28px 38px}
+.hero-copy{max-width:760px}
+.hero h1{font-size:clamp(42px,5.3vw,64px);line-height:1.25;margin:20px 0 14px;letter-spacing:-1.7px}
+.rtl .hero h1{letter-spacing:0}
+.hero-subtitle{max-width:650px;font-size:12px;line-height:2}
+.hero-art,.hero-stats{display:none!important}
+.hero-proof{margin-top:25px}
+.section.ecosystem{max-width:980px;padding:24px 28px 34px}
+.section.ecosystem .section-heading{margin:0}
+.section.ecosystem .section-heading h2{font-size:clamp(21px,3vw,28px);margin-top:8px}
+.section.ecosystem .section-heading>p{font-size:10px}
+.sidebar-hint{margin:0;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--muted);font-size:11px;line-height:1.9}
+.workflow-showcase,.workspace-section,.capabilities{display:none!important}
+.pricing-section{margin-top:28px}
+@media(max-width:680px){
+ .topbar{height:70px}
+ .nav-links{top:70px;width:min(330px,88vw);padding:18px 14px}
+ .hero{padding:55px 20px 25px}
+ .hero h1{font-size:clamp(37px,10vw,49px);line-height:1.35;margin:18px 0 12px}
+ .hero-subtitle{font-size:11px;line-height:2}
+ .hero-actions{margin-top:22px}
+ .hero-proof{margin-top:20px;font-size:9px}
+ .section.ecosystem{padding:22px 20px 28px}
+ .section.ecosystem .section-heading{display:block}
+ .sidebar-module{padding:10px 9px}
+ .pricing-section{margin:12px 12px 48px;padding:40px 16px}
+}
+@media(prefers-reduced-motion:reduce){
+ .nav-links{transition:none}
+ .sidebar-module:hover{transform:none}
+}
