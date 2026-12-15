@@ -204,6 +204,46 @@ export default function App() {
   const [automationApproval, setAutomationApproval] = useState(true);
   const [automationStatus, setAutomationStatus] = useState("");
   const [savedAutomations, setSavedAutomations] = useState<Array<{id:string;name:string;trigger:string;steps:string[]}>>([]);
+  type FutronProject = {id:string;name:string;idea:string;notes:string;tasks:Array<{id:string;title:string;done:boolean}>;updatedAt:number};
+  const [workspaceProjects,setWorkspaceProjects] = useState<FutronProject[]>([]);
+  const [selectedWorkspaceProject,setSelectedWorkspaceProject] = useState("");
+  const [workspaceTask,setWorkspaceTask] = useState("");
+  const [workspaceNote,setWorkspaceNote] = useState("");
+  const [workspaceStatus,setWorkspaceStatus] = useState("");
+  useEffect(() => {
+    try {
+      const raw=window.localStorage.getItem("futron.workspace.projects.v1");
+      if(raw){
+        const parsed:unknown=JSON.parse(raw);
+        if(Array.isArray(parsed)){
+          const valid=parsed.filter((p):p is FutronProject=>p&&typeof p.id==="string"&&typeof p.name==="string"&&typeof p.idea==="string"&&typeof p.notes==="string"&&Array.isArray(p.tasks)).slice(0,50);
+          setWorkspaceProjects(valid);
+          if(valid[0]){setSelectedWorkspaceProject(valid[0].id);setWorkspaceNote(valid[0].notes);}
+        }
+      }
+    }catch{/* Local project data may be unavailable when storage is blocked. */}
+  },[]);
+  const persistWorkspace=(next:FutronProject[])=>{
+    try{window.localStorage.setItem("futron.workspace.projects.v1",JSON.stringify(next));setWorkspaceProjects(next);setWorkspaceStatus(rtl?"تم الحفظ على هذا الجهاز.":"Saved on this device.");}
+    catch{setWorkspaceStatus(rtl?"تعذر الحفظ في مساحة المتصفح.":"Browser storage is unavailable.");}
+  };
+  const createWorkspaceProject=()=>{
+    if(!projectName.trim()||!projectIdea.trim())return;
+    const p:FutronProject={id:`project-${Date.now()}`,name:projectName.trim(),idea:projectIdea.trim(),notes:"",tasks:[],updatedAt:Date.now()};
+    const next=[p,...workspaceProjects].slice(0,50);
+    persistWorkspace(next);setSelectedWorkspaceProject(p.id);setWorkspaceNote("");setWorkspaceTask("");
+  };
+  const currentWorkspaceProject=workspaceProjects.find(p=>p.id===selectedWorkspaceProject);
+  const updateCurrentWorkspace=(patch:Partial<FutronProject>)=>{
+    if(!currentWorkspaceProject)return;
+    persistWorkspace(workspaceProjects.map(p=>p.id===currentWorkspaceProject.id?{...p,...patch,updatedAt:Date.now()}:p));
+  };
+  const addWorkspaceTask=()=>{
+    if(!currentWorkspaceProject||!workspaceTask.trim())return;
+    updateCurrentWorkspace({tasks:[...currentWorkspaceProject.tasks,{id:`task-${Date.now()}`,title:workspaceTask.trim(),done:false}]});
+    setWorkspaceTask("");
+  };
+
 
   useEffect(() => {
     try {
@@ -657,6 +697,33 @@ export default function App() {
                   }}>{rtl ? "تحميل الخطة كملف Markdown" : "Download plan as Markdown"} <FileText size={15}/></button>
                   <small>{rtl ? "هذه خطة تنظيمية أولية فقط؛ لم يتم إنشاء ملفات كود أو تشغيل أدوات بناء." : "This is an initial planning document only; no source files were generated and no build tools ran."}</small>
                 </div>}
+
+                <div className="project-workspace">
+                  <div className="ai-local-label">{rtl?"إدارة المشاريع ومساحات العمل":"PROJECTS & WORKSPACES"}</div>
+                  <p className="workspace-intro">{rtl?"حوّل الفكرة إلى مشروع محفوظ، وأضف المهام والملاحظات وتابع التقدم.":"Turn your idea into a saved project, add tasks and notes, and track progress."}</p>
+                  <button type="button" className="button button-primary ai-local-submit" disabled={!projectName.trim()||!projectIdea.trim()} onClick={createWorkspaceProject}>{rtl?"إنشاء مساحة عمل من الفكرة الحالية":"Create workspace from current idea"} <Plus size={15}/></button>
+                  {workspaceProjects.length>0&&<>
+                    <label htmlFor="futron-workspace-select">{rtl?"مشروعاتك":"Your projects"}</label>
+                    <select id="futron-workspace-select" value={selectedWorkspaceProject} onChange={e=>{setSelectedWorkspaceProject(e.target.value);const p=workspaceProjects.find(x=>x.id===e.target.value);setWorkspaceNote(p?.notes??"");setWorkspaceStatus("");}}>
+                      {workspaceProjects.map(p=><option key={p.id} value={p.id}>{p.name}</option>)}
+                    </select>
+                  </>}
+                  {currentWorkspaceProject&&<>
+                    <div className="workspace-project-summary"><b>{currentWorkspaceProject.name}</b><span>{currentWorkspaceProject.tasks.filter(t=>t.done).length}/{currentWorkspaceProject.tasks.length} {rtl?"مهام مكتملة":"tasks complete"}</span></div>
+                    <div className="workspace-progress"><i style={{width:`${currentWorkspaceProject.tasks.length?currentWorkspaceProject.tasks.filter(t=>t.done).length/currentWorkspaceProject.tasks.length*100:0}%`}}/></div>
+                    <label htmlFor="futron-workspace-task">{rtl?"إضافة مهمة":"Add a task"}</label>
+                    <div className="workspace-task-entry"><input id="futron-workspace-task" value={workspaceTask} maxLength={120} onChange={e=>setWorkspaceTask(e.target.value)} onKeyDown={e=>{if(e.key==="Enter")addWorkspaceTask();}} placeholder={rtl?"اكتب المهمة...":"Write a task..."}/><button type="button" disabled={!workspaceTask.trim()} onClick={addWorkspaceTask} aria-label={rtl?"إضافة مهمة":"Add task"}><Plus size={17}/></button></div>
+                    <div className="workspace-task-list">
+                      {currentWorkspaceProject.tasks.map(task=><label className="workspace-task" key={task.id}><input type="checkbox" checked={task.done} onChange={e=>updateCurrentWorkspace({tasks:currentWorkspaceProject.tasks.map(t=>t.id===task.id?{...t,done:e.target.checked}:t)})}/><span className={task.done?"done":""}>{task.title}</span><button type="button" aria-label={rtl?"حذف المهمة":"Delete task"} onClick={()=>updateCurrentWorkspace({tasks:currentWorkspaceProject.tasks.filter(t=>t.id!==task.id)})}><X size={14}/></button></label>)}
+                      {currentWorkspaceProject.tasks.length===0&&<small>{rtl?"لا توجد مهام بعد. أضف أول مهمة للبدء.":"No tasks yet. Add your first task to get started."}</small>}
+                    </div>
+                    <label htmlFor="futron-workspace-notes">{rtl?"ملاحظات المشروع":"Project notes"}</label>
+                    <textarea id="futron-workspace-notes" rows={4} maxLength={3000} value={workspaceNote} onChange={e=>setWorkspaceNote(e.target.value)} placeholder={rtl?"سجل القرارات والأفكار المهمة...":"Record decisions and useful ideas..."}/>
+                    <button type="button" className="build-download" onClick={()=>updateCurrentWorkspace({notes:workspaceNote})}>{rtl?"حفظ الملاحظات":"Save notes"} <Check size={14}/></button>
+                  </>}
+                  {workspaceStatus&&<p className="automation-status" role="status">{workspaceStatus}</p>}
+                  <p className="ai-local-disclaimer">{rtl?"المشروعات والمهام والملاحظات محفوظة محلياً على هذا الجهاز فقط، وليست متزامنة مع السحابة.":"Projects, tasks, and notes are stored locally on this device only and are not cloud-synced."}</p>
+                </div>
                 <p className="ai-local-disclaimer">{rtl ? "الأدوات هنا تعمل محلياً على جهازك. ربط محرر الكود والبناء الفعلي سيأتي لاحقاً." : "These tools run locally in your browser. A connected code editor and real build system will come later."}</p>
               </div>
             )}
