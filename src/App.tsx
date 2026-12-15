@@ -423,6 +423,28 @@ export default function App() {
           <a className="drawer-link" href="#experience" onClick={() => setMenuOpen(false)}><Sparkles size={17}/><span>{rtl ? "التجربة" : "Experience"}</span><ArrowUpRight size={14}/></a>
           <a className="drawer-link" href="#capabilities" onClick={() => setMenuOpen(false)}><Boxes size={17}/><span>{t.nav[1]}</span><ArrowUpRight size={14}/></a>
           <a className="drawer-link" href="#pricing" onClick={() => setMenuOpen(false)}><Globe2 size={17}/><span>{rtl ? "الخطط والأسعار" : "Plans & pricing"}</span><ArrowUpRight size={14}/></a>
+          <div className="drawer-section-label drawer-tools-label">{rtl ? "أدوات المنصة" : "PLATFORM TOOLS"}</div>
+          <div className="drawer-modules">
+            {t.modules.map((module, index) => {
+              const ModuleIcon = iconMap[index];
+              return (
+                <button
+                  key={module[3]}
+                  type="button"
+                  className={`drawer-module drawer-module-${index}`}
+                  onClick={() => { setMenuOpen(false); setActiveModule(index); }}
+                  aria-label={module[0]}
+                >
+                  <span className="sidebar-module-icon"><ModuleIcon size={19}/></span>
+                  <span className="sidebar-module-copy">
+                    <b>{module[0]}</b>
+                    <small>{module[1]}</small>
+                  </span>
+                  <ArrowUpRight size={15}/>
+                </button>
+              );
+            })}
+          </div>
           <div className="drawer-bottom">
             <button className="nav-auth drawer-auth" type="button" onClick={() => { setMenuOpen(false); setAuthOpen(true); }}>{t.signIn}<ArrowUpRight size={15}/></button>
             <div className="drawer-footnote"><span className="drawer-live-dot"/>{rtl ? "منصة FUTRON قيد التطوير" : "FUTRON PLATFORM PREVIEW"}</div>
