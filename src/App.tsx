@@ -458,6 +458,32 @@ export default function App() {
             </div>
             <div className="hero-proof"><div className="proof-line"/><span>{t.trusted}</span></div>
           </div>
+          <div className="hero-art" aria-hidden="true">
+            <div className="orbit orbit-a"/>
+            <div className="orbit orbit-b"/>
+            <div className="orbit orbit-c"/>
+            <div className="core-glow"/>
+            <div className="core"><div className="core-inner"><Command size={76} strokeWidth={1.5}/></div></div>
+            <div className="float-card float-ai">
+              <span className="float-icon purple"><Sparkles size={16}/></span>
+              <span><b>{rtl ? "مركز الذكاء الاصطناعي" : "AI COMMAND"}</b><small>{rtl ? "أفكار تتحول إلى خطوات" : "IDEAS INTO ACTION"}</small></span>
+              <i className="live-dot"/>
+            </div>
+            <div className="float-card float-build">
+              <span className="float-icon blue"><Code2 size={16}/></span>
+              <span><b>{rtl ? "استوديو التطوير" : "BUILD STUDIO"}</b><small>{rtl ? "خطط وابنِ مشاريعك" : "PLAN & BUILD"}</small></span>
+            </div>
+            <div className="float-card float-create">
+              <span className="float-icon pink"><Image size={16}/></span>
+              <span><b>{rtl ? "استوديو الإبداع" : "CREATIVE STUDIO"}</b><small>{rtl ? "اصنع محتوى جديداً" : "CREATE SOMETHING NEW"}</small></span>
+            </div>
+            <div className="art-caption"><span>FUTRON / ECOSYSTEM</span><span>01 — 06</span></div>
+          </div>
+          <div className="hero-stats">
+            <div><strong>06</strong><span>{t.stat1}</span></div>
+            <div><strong>02</strong><span>{t.stat2}</span></div>
+            <div><strong>01</strong><span>{t.stat3}</span></div>
+          </div>
         </section>
 
         <section className="section ecosystem" id="platform">
