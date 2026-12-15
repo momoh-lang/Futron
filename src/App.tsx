@@ -396,6 +396,7 @@ export default function App() {
 
   return (
     <div className={`app ${theme} ${rtl ? "rtl" : "ltr"}`} dir={rtl ? "rtl" : "ltr"}>
+      <InteractiveBackdrop />
       <div className="ambient ambient-one" /><div className="ambient ambient-two" />
       <header className="topbar">
         <a className="brand" href="#home" aria-label="FUTRON home">
@@ -430,7 +431,6 @@ export default function App() {
             <div className="hero-proof"><div className="proof-line"/><span>{t.trusted}</span></div>
           </div>
           <div className="hero-art ecosystem-visual" aria-label="FUTRON interactive spatial ecosystem">
-            <InteractiveBackdrop />
             <div className="visual-heading"><span className="visual-live"/><span>THE FUTRON ECOSYSTEM</span><small>ONE SPACE · MANY POSSIBILITIES</small></div>
             <div className="ecosystem-map">
               <div className="ecosystem-lines" aria-hidden="true"><i/><i/><i/><i/><i/><i/></div>
