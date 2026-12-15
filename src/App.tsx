@@ -407,7 +407,18 @@ export default function App() {
           <a href="#platform" onClick={() => setMenuOpen(false)}>{t.nav[0]}</a>
           <a href="#capabilities" onClick={() => setMenuOpen(false)}>{t.nav[1]}</a>
           <a href="#pricing" onClick={() => setMenuOpen(false)}>{t.nav[2]}</a>
-          <a href="#about" onClick={() => setMenuOpen(false)}>{t.nav[3]}</a>
+          <div className="sidebar-heading">{rtl ? "أدوات FUTRON" : "FUTRON TOOLS"}</div>
+          {t.modules.map((item, index) => {
+            const Icon = iconMap[index];
+            return <button key={item[3]} type="button" className="sidebar-module" onClick={() => { setActiveModule(index); setMenuOpen(false); }}>
+              <span className="sidebar-module-icon"><Icon size={17}/></span>
+              <span className="sidebar-module-copy"><b>{item[0]}</b><small>{item[1]}</small></span>
+              <ArrowUpRight size={15}/>
+            </button>;
+          })}
+          <div className="sidebar-divider"/>
+          <a href="#pricing" onClick={() => setMenuOpen(false)}>{rtl ? "الخطط والأسعار" : "Plans & pricing"}</a>
+          <a href="#about" onClick={() => setMenuOpen(false)}>{rtl ? "عن FUTRON" : "About FUTRON"}</a>
           <button className="nav-auth" type="button" onClick={() => { setMenuOpen(false); setAuthOpen(true); }}>{t.signIn}<ArrowUpRight size={15}/></button>
         </nav>
         <div className="top-actions">
@@ -430,38 +441,11 @@ export default function App() {
             </div>
             <div className="hero-proof"><div className="proof-line"/><span>{t.trusted}</span></div>
           </div>
-          <div className="hero-art ecosystem-visual" aria-label="FUTRON interactive spatial ecosystem">
-            <div className="visual-heading"><span className="visual-live"/><span>THE FUTRON ECOSYSTEM</span><small>ONE SPACE · MANY POSSIBILITIES</small></div>
-            <div className="ecosystem-map">
-              <div className="ecosystem-lines" aria-hidden="true"><i/><i/><i/><i/><i/><i/></div>
-              <a className="ecosystem-node node-ai" href="#module-1"><span><Sparkles size={22}/></span><b>FUTRON AI</b><small>Think & explore</small></a>
-              <a className="ecosystem-node node-build" href="#module-2"><span><Code2 size={22}/></span><b>BUILD</b><small>Apps & websites</small></a>
-              <a className="ecosystem-node node-create" href="#module-3"><span><WandSparkles size={22}/></span><b>CREATE</b><small>Creative studio</small></a>
-              <a className="ecosystem-node node-learn" href="#module-4"><span><GraduationCap size={22}/></span><b>LEARN</b><small>Future skills</small></a>
-              <a className="ecosystem-node node-market" href="#module-5"><span><Store size={22}/></span><b>MARKET</b><small>Tools & ideas</small></a>
-              <a className="ecosystem-node node-flow" href="#module-6"><span><Workflow size={22}/></span><b>AUTOMATE</b><small>Connected work</small></a>
-              <div className="ecosystem-core"><span className="core-mark"><Command size={34}/></span><b>FUTRON</b><small>ALL IN ONE</small></div>
-            </div>
-            <div className="art-caption"><span>CONNECTED BY DESIGN</span><span>01 — 06 MODULES</span></div>
-          </div>
-          <div className="hero-stats">
-            <div><strong>06</strong><span>{t.stat1}</span></div><div><strong>02</strong><span>{t.stat2}</span></div><div><strong>01</strong><span>{t.stat3}</span></div>
-          </div>
         </section>
 
         <section className="section ecosystem" id="platform">
           <div className="section-heading"><div><div className="section-tag"><span/> {t.sectionTag}</div><h2>{t.sectionTitle}</h2></div><p>{t.sectionDesc}</p></div>
-          <div className="module-grid">
-            {t.modules.map((item, index) => {
-              const Icon = iconMap[index];
-              return <article id={`module-${index + 1}`} className={`module-card module-${index + 1}`} key={item[3]} role="button" tabIndex={0} aria-haspopup="dialog" onClick={() => setActiveModule(index)} onKeyDown={event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setActiveModule(index); } }}>
-                <div className="module-top"><span className="module-icon"><Icon size={21}/></span><span className="module-number">0{index + 1}</span></div>
-                <h3>{item[0]}</h3><p>{item[1]}</p>
-                <span className="text-link">{item[2]} <ArrowLeft size={15}/></span>
-                <div className="card-orb"/>
-              </article>;
-            })}
-          </div>
+          <p className="sidebar-hint">{rtl ? "كل أدوات المنصة موجودة في القائمة الجانبية. افتحها واختر الأداة التي تريد استخدامها." : "All platform tools are in the sidebar. Open it and choose the workspace you need."}</p>
         </section>
 
 
