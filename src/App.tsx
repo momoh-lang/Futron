@@ -418,7 +418,6 @@ export default function App() {
           <a className="drawer-link" href="#experience" onClick={() => setMenuOpen(false)}><Sparkles size={17}/><span>{rtl ? "التجربة" : "Experience"}</span><ArrowUpRight size={14}/></a>
           <a className="drawer-link" href="#capabilities" onClick={() => setMenuOpen(false)}><Boxes size={17}/><span>{t.nav[1]}</span><ArrowUpRight size={14}/></a>
           <a className="drawer-link" href="#pricing" onClick={() => setMenuOpen(false)}><Globe2 size={17}/><span>{rtl ? "الخطط والأسعار" : "Plans & pricing"}</span><ArrowUpRight size={14}/></a>
-          <div className="drawer-section-label drawer-tools-label">{rtl ? "أدوات المنصة" : "PLATFORM TOOLS"}</div>
           <div className="drawer-modules">
             {t.modules.map((module, index) => {
               const ModuleIcon = iconMap[index];
