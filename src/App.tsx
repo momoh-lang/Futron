@@ -403,7 +403,8 @@ export default function App() {
           <span className="brand-mark"><Command size={22} strokeWidth={2.4}/></span>
           <span className="brand-name">FUTRON<span className="brand-dot">.</span></span>
         </a>
-        <nav className={`nav-links ${menuOpen ? "open" : ""}`}>
+        {menuOpen && <button type="button" className="sidebar-backdrop" aria-label={rtl ? "إغلاق القائمة" : "Close menu"} onClick={() => setMenuOpen(false)} />}
+        <nav id="futron-sidebar" aria-label={rtl ? "قائمة المنصة" : "Platform menu"} aria-hidden={!menuOpen} className={`nav-links ${menuOpen ? "open" : ""}`}>
           <a href="#platform" onClick={() => setMenuOpen(false)}>{t.nav[0]}</a>
           <a href="#capabilities" onClick={() => setMenuOpen(false)}>{t.nav[1]}</a>
           <a href="#pricing" onClick={() => setMenuOpen(false)}>{t.nav[2]}</a>
