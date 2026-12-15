@@ -562,3 +562,18 @@ footer{max-width:1320px}
 .automation-saved-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:10px}
 .automation-saved-item small{color:var(--muted);white-space:nowrap}
 @media(max-width:600px){.automation-local-workspace{padding:13px}.automation-actions{display:grid;grid-template-columns:1fr}.automation-actions button{width:100%;justify-content:center}}
+
+
+/* FUTRON local project workspace */
+.project-workspace{display:grid;gap:10px;margin-top:22px;padding:16px;border:1px solid rgba(91,151,255,.28);border-radius:14px;background:linear-gradient(145deg,rgba(46,107,190,.09),rgba(111,82,218,.06))}
+.workspace-intro{margin:0;color:var(--muted);font-size:10px;line-height:1.9}
+.project-workspace>label{font-size:11px;font-weight:600;line-height:1.8}
+.project-workspace>select,.project-workspace>textarea,.workspace-task-entry input{width:100%;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--text);font:11px "Alexandria",sans-serif}
+.workspace-project-summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px;border:1px solid var(--line);border-radius:9px;background:var(--surface)}
+.workspace-project-summary b{font-size:12px;overflow-wrap:anywhere}.workspace-project-summary span{color:var(--muted);font-size:9px;white-space:nowrap}
+.workspace-progress{height:6px;overflow:hidden;border-radius:10px;background:var(--line)}.workspace-progress i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#648dff,#a77bff);transition:width .2s}
+.workspace-task-entry{display:flex;gap:7px}.workspace-task-entry button,.workspace-task>button{display:grid;place-items:center;flex:0 0 40px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--text)}
+.workspace-task-list{display:grid;gap:7px}.workspace-task{display:flex;align-items:center;gap:9px;min-height:40px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.workspace-task>input{width:16px;height:16px;accent-color:#8e78ff;flex:0 0 auto}.workspace-task>span{flex:1;min-width:0;font-size:10px;overflow-wrap:anywhere}.workspace-task>span.done{text-decoration:line-through;opacity:.55}.workspace-task>button{flex-basis:30px;height:30px;color:var(--muted)}
+.project-workspace>small{color:var(--muted);font-size:10px}
+@media(max-width:600px){.project-workspace{padding:13px}.workspace-project-summary{align-items:flex-start;flex-direction:column;gap:5px}}
