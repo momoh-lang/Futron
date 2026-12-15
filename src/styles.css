@@ -541,3 +541,24 @@ footer{max-width:1320px}
 .marketplace-save.saved{border-color:#8d75ff70;background:#8d75ff14}
 .marketplace-empty{grid-column:1/-1;padding:22px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);text-align:center;font-size:11px}
 @media(max-width:600px){.marketplace-grid{grid-template-columns:1fr}.marketplace-filters{gap:6px}.marketplace-filters button{padding:7px 9px}}
+
+
+/* FUTRON Automation & Agents — local-first workflow builder */
+.automation-local-workspace{display:grid;gap:11px;margin:22px 0;padding:16px;border:1px solid rgba(139,112,255,.28);border-radius:14px;background:linear-gradient(145deg,rgba(113,86,255,.09),rgba(40,83,160,.07))}
+.automation-intro{margin:0;color:var(--muted);font-size:10px;line-height:2}
+.automation-local-workspace>label:not(.automation-approval),.automation-step-heading{font-size:11px;font-weight:600;line-height:1.8}
+.automation-local-workspace>input,.automation-local-workspace>select{width:100%;min-width:0;min-height:42px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--text);font:11px "Alexandria",sans-serif}
+.automation-local-workspace>input:focus,.automation-local-workspace>select:focus{outline:2px solid #9279ff55;outline-offset:1px}
+.automation-step-list{display:grid;gap:7px}
+.automation-step-option{display:flex;align-items:center;gap:10px;min-height:43px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--surface);font-size:10px;cursor:pointer}
+.automation-step-option input,.automation-approval input{accent-color:#9279ff;width:16px;height:16px;flex:0 0 auto}
+.automation-step-number{color:#a995ff;font:700 10px "Space Grotesk",sans-serif}
+.automation-approval{display:flex;align-items:center;gap:9px;padding:11px;border:1px solid #55bd9b55;border-radius:9px;background:#55bd9b0b;font-size:10px;cursor:pointer}
+.automation-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.automation-actions button:disabled{opacity:.45;cursor:not-allowed}
+.automation-status{margin:0;padding:11px;border:1px solid #55bd9b55;border-radius:9px;color:#69d4ad;background:#55bd9b0d;font-size:10px;line-height:1.8}
+.automation-saved-list{display:grid;gap:8px;padding-top:12px;border-top:1px solid var(--line)}
+.automation-saved-list>b{font-size:11px}
+.automation-saved-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:10px}
+.automation-saved-item small{color:var(--muted);white-space:nowrap}
+@media(max-width:600px){.automation-local-workspace{padding:13px}.automation-actions{display:grid;grid-template-columns:1fr}.automation-actions button{width:100%;justify-content:center}}
