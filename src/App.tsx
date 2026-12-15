@@ -5,7 +5,7 @@ import {
   ArrowUpRight, ArrowLeft, Sparkles, Command, Menu, X, Sun, Moon,
   MessageSquare, Bot, Code2, Image, GraduationCap, Store, Workflow,
   ShieldCheck, Globe2, Play, Check, Layers3,
-  Mic2, FileText, Search, WandSparkles, Boxes
+  Mic2, FileText, Search, WandSparkles, Boxes, Plus
 } from "lucide-react";
 
 type Language = "ar" | "en";
