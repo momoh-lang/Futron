@@ -1344,7 +1344,7 @@ footer .footer-motto{color:#c7d4ed!important}
   .drawer-link:hover{background:rgba(255,255,255,.055)!important;border-color:rgba(155,174,238,.12)}
   .drawer-tools-label{padding-top:16px}
   .drawer-modules{display:grid;gap:8px}
-  .drawer-module{width:100%;min-height:62px!important;display:flex!important;align-items:center!important;gap:11px!important;padding:9px 10px!important;text-align:start!important;border:1px solid rgba(155,176,237,.12)!important;border-radius:14px!important;background:linear-gradient(110deg,rgba(255,255,255,.055),rgba(255,255,255,.025))!important}
+  .drawer-module{width:100%;min-height:54px!important;display:flex!important;align-items:center!important;gap:11px!important;padding:8px 10px!important;text-align:start!important;border:1px solid rgba(155,176,237,.12)!important;border-radius:12px!important;background:linear-gradient(110deg,rgba(255,255,255,.055),rgba(255,255,255,.025))!important}
   .drawer-module .sidebar-module-icon{width:38px!important;height:38px!important;flex:0 0 38px;border-radius:11px!important}
   .drawer-module .sidebar-module-copy{flex:1;min-width:0}
   .drawer-module .sidebar-module-copy b{display:block;font-size:11px!important;line-height:1.6}
