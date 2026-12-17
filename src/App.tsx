@@ -408,7 +408,7 @@ export default function App() {
           <div className="drawer-head">
             <div className="drawer-brand">
               <span className="drawer-brand-mark"><Command size={19}/></span>
-              <span><b>FUTRON</b><small>{rtl ? "مساحة أدواتك" : "YOUR DIGITAL SPACE"}</small></span>
+              <span><b>FUTRON</b></span>
             </div>
             <button type="button" className="drawer-close" aria-label={rtl ? "إغلاق القائمة" : "Close menu"} onClick={() => setMenuOpen(false)}><X size={19}/></button>
           </div>
@@ -432,7 +432,6 @@ export default function App() {
                   <span className="sidebar-module-icon"><ModuleIcon size={19}/></span>
                   <span className="sidebar-module-copy">
                     <b>{module[0]}</b>
-                    <small>{module[1]}</small>
                   </span>
                   <ArrowUpRight size={15}/>
                 </button>
@@ -441,7 +440,6 @@ export default function App() {
           </div>
           <div className="drawer-bottom">
             <button className="nav-auth drawer-auth" type="button" onClick={() => { setMenuOpen(false); setAuthOpen(true); }}>{t.signIn}<ArrowUpRight size={15}/></button>
-            <div className="drawer-footnote"><span className="drawer-live-dot"/>{rtl ? "منصة FUTRON قيد التطوير" : "FUTRON PLATFORM PREVIEW"}</div>
           </div>
         </nav>
         <div className="top-actions">
